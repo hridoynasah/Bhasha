@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f6f1e7;
+  --color-paper-2: #eee7d8;
+  --color-sheet: #fbf8f2;
+  --color-ink: #23201b;
+  --color-ink-2: #4a453d;
+  --color-ink-3: #7a7366;
+  --color-line: #ddd4c3;
+  --color-line-2: #e9e2d4;
+  --color-shu: #b23a2b;
+  --color-shu-deep: #8f2c20;
+  --color-shu-soft: #f3e0d8;
+  --color-ai: #2e4766;
+  --color-ai-soft: #dee5ee;
+  --color-matcha: #56703f;
+  --color-matcha-soft: #e3ead6;
+  --color-kin: #a9822f;
+  --color-kin-soft: #f2e8cf;
+
+  --font-display: "Shippori Mincho", "Newsreader", "Hind Siliguri", serif;
+  --font-serif: "Newsreader", "Shippori Mincho", "Hind Siliguri", serif;
+  --font-sans: "IBM Plex Sans", "Zen Kaku Gothic New", "Hind Siliguri", system-ui, sans-serif;
+  --font-jp: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-bn: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+
+  --shadow-sheet: 0 1px 0 rgba(35, 32, 27, 0.04), 0 8px 24px -12px rgba(35, 32, 27, 0.18);
+  --shadow-lift: 0 2px 0 rgba(35, 32, 27, 0.05), 0 18px 40px -18px rgba(35, 32, 27, 0.35);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+  }
+  :lang(ja) {
+    font-family: var(--font-jp);
+    line-break: strict;
+  }
+  :lang(bn) {
+    font-family: var(--font-bn);
+    line-height: 1.7;
+  }
+  ruby rt {
+    font-size: 0.5em;
+    color: var(--color-ink-3);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ai);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-shu-soft);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  .sheet {
+    background: var(--color-sheet);
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sheet);
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+    font-weight: 500;
+  }
+  .eyebrow:lang(bn),
+  .eyebrow:lang(ja) {
+    letter-spacing: 0.04em;
+    text-transform: none;
+    font-size: 0.8rem;
+  }
+  .hairline {
+    border-color: var(--color-line);
+  }
+  /* genkō yōshi practice grid */
+  .genko {
+    background-color: #fffdf8;
+    background-image:
+      linear-gradient(to right, transparent calc(50% - 0.5px), rgba(178, 58, 43, 0.22) calc(50% - 0.5px), rgba(178, 58, 43, 0.22) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+      linear-gradient(to bottom, transparent calc(50% - 0.5px), rgba(178, 58, 43, 0.22) calc(50% - 0.5px), rgba(178, 58, 43, 0.22) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.55rem 1.1rem;
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: background-color 0.18s, color 0.18s, border-color 0.18s, transform 0.12s, box-shadow 0.18s;
+    user-select: none;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px) scale(0.985);
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #000;
+    box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.45);
+  }
+  .btn-shu {
+    background: var(--color-shu);
+    color: #fff8f2;
+  }
+  .btn-shu:hover:not(:disabled) {
+    background: var(--color-shu-deep);
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-line);
+    background: var(--color-sheet);
+    color: var(--color-ink-2);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    border-color: var(--color-ink-3);
+    color: var(--color-ink);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8rem;
+    border: 1px solid var(--color-line);
+    color: var(--color-ink-2);
+    background: var(--color-sheet);
+    transition: all 0.16s;
+  }
+  .chip[aria-pressed="true"],
+  .chip[aria-selected="true"] {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    background: #fffdf8;
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    font-size: 1.05rem;
+    transition: border-color 0.16s, box-shadow 0.16s;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-ai);
+    box-shadow: 0 0 0 3px var(--color-ai-soft);
+  }
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

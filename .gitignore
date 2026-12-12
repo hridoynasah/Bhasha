@@ -1,0 +1,9 @@
+# The textbook scan is copyrighted — never publish it.
+*.pdf
+
+node_modules/
+dist/
+.claude/
+*.log
+.DS_Store
+Thumbs.db

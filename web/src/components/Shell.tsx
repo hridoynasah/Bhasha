@@ -1,0 +1,180 @@
+import { useEffect, useState, type ReactNode } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { BookOpen, Layers, Menu, PenLine, RotateCcw, Route, Settings2, Sunrise, X } from 'lucide-react'
+import { Link } from './router'
+import { useStore } from '../state/store'
+import { langLabel, useT, type UIKey } from '../i18n/ui'
+import type { Lang } from '../data/types'
+import { isDue } from '../lib/srs'
+
+const items: { to: string; key: UIKey; icon: typeof Sunrise; match: string }[] = [
+  { to: '/', key: 'nav_home', icon: Sunrise, match: '' },
+  { to: '/path', key: 'nav_path', icon: Route, match: 'path' },
+  { to: '/lesson/1', key: 'nav_lesson', icon: BookOpen, match: 'lesson' },
+  { to: '/vocab', key: 'nav_vocab', icon: Layers, match: 'vocab' },
+  { to: '/review', key: 'nav_review', icon: RotateCcw, match: 'review' },
+  { to: '/kana', key: 'nav_kana', icon: PenLine, match: 'kana' },
+  { to: '/settings', key: 'nav_settings', icon: Settings2, match: 'settings' },
+]
+
+export function LangSwitch({ compact = false }: { compact?: boolean }) {
+  const { state, setSetting } = useStore()
+  const { t } = useT()
+  return (
+    <div role="radiogroup" aria-label={t('interface')} className="flex rounded-full border border-line bg-sheet p-0.5">
+      {(['en', 'bn', 'ja'] as Lang[]).map((l) => {
+        const active = state.settings.uiLang === l
+        return (
+          <button
+            key={l}
+            role="radio"
+            aria-checked={active}
+            lang={l}
+            onClick={() => setSetting('uiLang', l)}
+            className={`relative rounded-full ${compact ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-[0.82rem]'} transition-colors ${active ? 'text-paper' : 'text-ink-2 hover:text-ink'}`}
+          >
+            {active && <motion.span layoutId={compact ? 'lang-pill-m' : 'lang-pill'} className="absolute inset-0 rounded-full bg-ink" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
+            <span className="relative">{l === 'en' ? 'EN' : compact ? (l === 'bn' ? 'বাং' : '日本') : langLabel[l]}</span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+function Brand() {
+  const { t } = useT()
+  return (
+    <Link to="/" className="flex items-center gap-3 group">
+      <span className="flex h-11 w-11 items-center justify-center rounded-[11px] bg-shu text-paper shadow-sheet transition-transform group-hover:-rotate-3">
+        <span lang="ja" className="font-display text-[1.6rem] font-bold leading-none">道</span>
+      </span>
+      <span className="leading-tight">
+        <span lang="ja" className="block whitespace-nowrap font-display text-[1.15rem] font-bold tracking-wide text-ink">ことばの道</span>
+        <span className="hidden sm:block text-[0.72rem] text-ink-3 lg:block">{t("appName")} · N5</span>
+      </span>
+    </Link>
+  )
+}
+
+function NavList({ route, onNavigate }: { route: string[]; onNavigate?: () => void }) {
+  const { t } = useT()
+  const { state } = useStore()
+  const due = Object.values(state.srs).filter(isDue).length
+  return (
+    <nav aria-label="Main" className="flex flex-col gap-0.5">
+      {items.map(({ to, key, icon: Icon, match }) => {
+        const active = (route[0] ?? '') === match
+        return (
+          <Link
+            key={to}
+            to={to}
+            onClick={onNavigate}
+            aria-current={active ? 'page' : undefined}
+            className={`relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-[0.93rem] transition-colors ${active ? 'text-ink font-medium bg-sheet shadow-sheet' : 'text-ink-2 hover:text-ink hover:bg-sheet/60'}`}
+          >
+            {active && <motion.span layoutId="nav-tick" className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-shu" />}
+            <Icon size={18} strokeWidth={1.7} className={active ? 'text-shu' : 'text-ink-3'} />
+            <span className="flex-1">{t(key)}</span>
+            {key === 'nav_review' && due > 0 && (
+              <span className="rounded-full bg-shu px-2 py-0.5 text-[0.7rem] font-semibold text-paper">{due}</span>
+            )}
+          </Link>
+        )
+      })}
+    </nav>
+  )
+}
+
+export function Shell({ route, children }: { route: string[]; children: ReactNode }) {
+  const { t } = useT()
+  const { storageError } = useStore()
+  const [open, setOpen] = useState(false)
+  useEffect(() => { setOpen(false) }, [route.join('/')])
+
+  return (
+    <div className="min-h-dvh lg:grid lg:grid-cols-[264px_1fr]">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 btn btn-primary">Skip to content</a>
+
+      {/* Desktop sidebar */}
+      <aside className="hidden lg:flex sticky top-0 h-dvh flex-col gap-8 border-r border-line bg-paper-2/60 px-5 py-6">
+        <Brand />
+        <NavList route={route} />
+        <div className="mt-auto space-y-3">
+          <LangSwitch />
+          <p className="text-[0.75rem] leading-relaxed text-ink-3">
+            <span className="mr-1.5 rounded bg-kin-soft px-1.5 py-0.5 font-medium text-kin">{t('demo')}</span>
+            {t('appTag')}
+          </p>
+        </div>
+      </aside>
+
+      {/* Mobile top bar */}
+      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-line bg-paper/90 px-4 py-3 backdrop-blur">
+        <Brand />
+        <div className="flex items-center gap-2">
+          <LangSwitch compact />
+          <button onClick={() => setOpen(true)} className="btn btn-ghost !p-2.5" aria-label={t('menu')} aria-expanded={open}>
+            <Menu size={18} />
+          </button>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {open && (
+          <>
+            <motion.div className="fixed inset-0 z-40 bg-ink/30 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
+            <motion.aside
+              role="dialog"
+              aria-modal="true"
+              aria-label={t('menu')}
+              className="fixed inset-y-0 left-0 z-50 flex w-[82%] max-w-xs flex-col gap-6 bg-paper px-5 py-5 shadow-lift lg:hidden"
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'spring', stiffness: 380, damping: 40 }}
+            >
+              <div className="flex items-center justify-between">
+                <Brand />
+                <button onClick={() => setOpen(false)} className="btn btn-ghost !p-2" aria-label={t('close')}>
+                  <X size={18} />
+                </button>
+              </div>
+              <NavList route={route} onNavigate={() => setOpen(false)} />
+              <p className="mt-auto text-xs text-ink-3">{t('appTag')}</p>
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
+
+      <main id="main" className="min-w-0">
+        {storageError && <div role="alert" className="border-b border-shu/30 bg-shu-soft px-6 py-2 text-sm text-shu-deep">{storageError}</div>}
+        {children}
+      </main>
+    </div>
+  )
+}
+
+export function PageHeader({ eyebrow, title, titleJa, children }: { eyebrow?: ReactNode; title: ReactNode; titleJa?: string; children?: ReactNode }) {
+  return (
+    <header className="mb-8 md:mb-10">
+      {eyebrow && <div className="eyebrow mb-3">{eyebrow}</div>}
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          {titleJa && <div lang="ja" className="font-display text-shu text-lg tracking-[0.2em] mb-1">{titleJa}</div>}
+          <h1 className="font-serif text-[2rem] md:text-[2.5rem] leading-[1.1] font-medium tracking-tight text-ink">{title}</h1>
+        </div>
+        {children}
+      </div>
+    </header>
+  )
+}
+
+export function Bar({ value, tone = 'ink', className = '' }: { value: number; tone?: 'ink' | 'shu' | 'matcha'; className?: string }) {
+  const color = tone === 'shu' ? 'bg-shu' : tone === 'matcha' ? 'bg-matcha' : 'bg-ink'
+  return (
+    <div className={`h-1.5 w-full overflow-hidden rounded-full bg-line-2 ${className}`} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value * 100)}>
+      <motion.div className={`h-full rounded-full ${color}`} initial={{ width: 0 }} animate={{ width: `${Math.min(100, value * 100)}%` }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} />
+    </div>
+  )
+}
