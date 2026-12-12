@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { BookOpen, Languages, Layers, Menu, Moon, PenLine, RotateCcw, Route, Settings2, Sun, Sunrise, X } from 'lucide-react'
+import { BookOpen, Gamepad2, Languages, Layers, Menu, Moon, PenLine, RotateCcw, Route, Settings2, Sun, Sunrise, X } from 'lucide-react'
 import { currentLesson } from '../courses'
 import { lessonSections } from '../lib/progress'
 import { Link } from './router'
@@ -17,6 +17,7 @@ const items: { to: string; key: UIKey; icon: typeof Sunrise; match: string }[] =
   { to: '/review', key: 'nav_review', icon: RotateCcw, match: 'review' },
   { to: '/kana', key: 'nav_kana', icon: PenLine, match: 'kana' },
   { to: '/kanji', key: 'nav_kanji', icon: Languages, match: 'kanji' },
+  { to: '/games', key: 'nav_games', icon: Gamepad2, match: 'games' },
   { to: '/settings', key: 'nav_settings', icon: Settings2, match: 'settings' },
 ]
 

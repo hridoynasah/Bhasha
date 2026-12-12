@@ -15,6 +15,7 @@ const dict = {
   onReading: { en: 'On reading', bn: 'অন পাঠ', ja: '音読み' },
   kunReading: { en: 'Kun reading', bn: 'কুন পাঠ', ja: '訓読み' },
   kanjiQuizPrompt: { en: 'What does this kanji mean?', bn: 'এই কানজির অর্থ কী?', ja: 'この漢字の意味は？' },
+  nav_games: { en: 'Games', bn: 'খেলা', ja: 'ゲーム' },
   nav_kanji: { en: 'Kanji studio', bn: 'কানজি স্টুডিও', ja: '漢字スタジオ' },
   lessons: { en: 'Lessons', bn: 'পাঠ', ja: '第' },
   nav_vocab: { en: 'Vocabulary studio', bn: 'শব্দভান্ডার স্টুডিও', ja: '語彙スタジオ' },

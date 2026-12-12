@@ -9,6 +9,7 @@ import LessonPage from './pages/Lesson'
 import VocabStudio from './pages/VocabStudio'
 import Review from './pages/Review'
 import KanaStudio from './pages/KanaStudio'
+import Games from './pages/Games'
 import KanjiStudio from './pages/KanjiStudio'
 import { getLesson } from './courses'
 import Settings from './pages/Settings'
@@ -55,6 +56,9 @@ function Routes() {
       break
     case 'kana':
       page = <KanaStudio />
+      break
+    case 'games':
+      page = <Games game={b} />
       break
     case 'kanji':
       page = <KanjiStudio />
