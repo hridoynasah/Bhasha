@@ -3,7 +3,7 @@ import { useSettings } from '../state/store'
 import { toBnDigits } from '../lib/text'
 
 const dict = {
-  appName: { en: 'Bhashapoth', bn: 'ভাষাপথ', ja: 'Bhashapoth（ভাষাপথ）' },
+  appName: { en: 'Bhasha', bn: 'ভাষা', ja: 'Bhasha（ভাষা）' },
   course: { en: 'Japanese · N5', bn: 'জাপানি · N5', ja: '日本語・N5' },
   appTag: { en: 'An N5 companion to Minna no Nihongo I', bn: 'মিন্না নো নিহোঙ্গো I-এর সহায়ক N5 প্ল্যাটফর্ম', ja: 'みんなの日本語 初級I 準拠・N5 学習' },
   demo: { en: 'Demo build', bn: 'ডেমো সংস্করণ', ja: 'デモ版' },

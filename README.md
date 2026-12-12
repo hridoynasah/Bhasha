@@ -1,6 +1,6 @@
-# Bhashapoth — ভাষাপথ
+# Bhasha — ভাষা
 
-*Bhashapoth* (ভাষাপথ, “the path of language”) is a language-learning platform for English and Bangla speakers. The first course is **Japanese N5**, following the lesson order of *Minna no Nihongo I*; more languages are planned. Interface in English, বাংলা and 日本語.
+*Bhasha* (ভাষা, “language”) is a language-learning platform for English and Bangla speakers. The first course is **Japanese N5**, following the lesson order of *Minna no Nihongo I*; more languages are planned. Interface in English, বাংলা and 日本語.
 
 This is an independent study companion. It is not affiliated with 3A Corporation; all lesson content (characters, sentences, dialogues, exercises) is original.
 
