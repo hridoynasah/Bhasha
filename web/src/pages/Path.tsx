@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, ChevronDown } from 'lucide-react'
-import { curriculum } from '../data/curriculum'
-import lesson01 from '../data/lesson01'
+import { course, getLesson } from '../courses'
 import { useStore } from '../state/store'
 import { useT } from '../i18n/ui'
 import { Bar, PageHeader } from '../components/Shell'
@@ -13,7 +12,7 @@ export default function Path({ focus }: { focus?: number }) {
   const { state } = useStore()
   const { t, pick, num, lang } = useT()
   const [open, setOpen] = useState<number | null>(focus ?? null)
-  const sec = lessonSections(state, lesson01)
+  const curriculum = course.outline
 
   useEffect(() => {
     if (focus) {
@@ -31,6 +30,8 @@ export default function Path({ focus }: { focus?: number }) {
         <span aria-hidden className="absolute left-[23px] top-3 bottom-3 w-px bg-line" />
         {curriculum.map((l, i) => {
           const isOpen = open === l.number
+          const built = getLesson(l.number)
+          const sec = built ? lessonSections(state, built) : { done: 0, total: 7, overall: 0 }
           return (
             <motion.li
               key={l.number}
@@ -79,7 +80,7 @@ export default function Path({ focus }: { focus?: number }) {
                           ))}
                         </ul>
                         {l.available && (
-                          <Link to="/lesson/1" className="btn btn-primary mt-4">
+                          <Link to={`/lesson/${l.number}`} className="btn btn-primary mt-4">
                             {t('open')} <ArrowRight size={16} />
                           </Link>
                         )}

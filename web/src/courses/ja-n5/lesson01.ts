@@ -1,4 +1,4 @@
-import type { Category, JaSentence, Lesson, VocabItem } from './types'
+import type { Category, JaSentence, Lesson, VocabItem } from '../types'
 
 // Lesson 1 — original content aligned with the vocabulary range and grammar
 // order of Minna no Nihongo I, Lesson 1. Characters, sentences, dialogue,

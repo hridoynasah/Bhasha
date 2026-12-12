@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
-import lesson01 from '../data/lesson01'
+import { allVocab } from '../courses'
 import { useStore } from '../state/store'
 import { useT } from '../i18n/ui'
 import { AudioButton, Ja, Sentence } from '../components/Ja'
@@ -28,9 +28,9 @@ export default function Review() {
     [state.srs],
   )
   const card = due[0]
-  const w = card && lesson01.vocab.find((x) => x.id === card.id)
+  const w = card && allVocab.find((x) => x.id === card.id)
   const cards = Object.values(state.srs)
-  const notIntro = lesson01.vocab.filter((x) => !state.srs[x.id])
+  const notIntro = allVocab.filter((x) => !state.srs[x.id])
   const forecast = Array.from({ length: 7 }, (_, i) => {
     const d = addDays(today(), i + 1)
     return { d, n: cards.filter((c) => c.due === d).length }

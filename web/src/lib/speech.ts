@@ -1,5 +1,35 @@
 import { useEffect, useState } from 'react'
 import { reading } from './text'
+import { audioKey, enSpoken, jaSpoken } from './audioKey'
+import manifest from '../data/audio.json'
+
+// Pre-generated audio files (public/audio). They play on every device; the
+// browser's own voice is only a fallback for texts without a file.
+const files = { ja: new Set<string>(manifest.ja), en: new Set<string>(manifest.en) }
+let current: HTMLAudioElement | null = null
+
+function stopAll() {
+  if (current) { current.pause(); current.onended = current.onerror = null; current = null }
+  if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
+}
+
+/** Plays a file if one exists; returns false so the caller can fall back to TTS. */
+function playFile(kind: 'ja' | 'en', text: string, rate: number, onEnd?: () => void, fallback?: () => void) {
+  const key = audioKey(text)
+  if (!files[kind].has(key)) return false
+  stopAll()
+  const a = new Audio(`${import.meta.env.BASE_URL}audio/${kind}/${key}.mp3`)
+  a.playbackRate = Math.min(1.6, Math.max(0.5, rate))
+  a.preservesPitch = true
+  a.onended = () => { if (current === a) current = null; onEnd?.() }
+  a.onerror = () => { if (current === a) current = null; if (fallback) fallback(); else onEnd?.() }
+  current = a
+  a.play().catch(() => a.onerror?.(new Event('error')))
+  return true
+}
+
+export const hasJaAudio = (markup: string) => files.ja.has(audioKey(jaSpoken(reading(markup))))
+export const hasEnAudio = (text: string) => files.en.has(audioKey(enSpoken(text)))
 
 let jaVoice: SpeechSynthesisVoice | null = null
 
@@ -34,10 +64,16 @@ export function useJaVoice(): 'loading' | 'ok' | 'none' {
 
 /** Speak Japanese. Pass ruby markup or kana; the kana reading is spoken so particles sound right. */
 export function speak(markup: string, rate = 0.9, onEnd?: () => void) {
-  if (typeof speechSynthesis === 'undefined') return
+  const text = jaSpoken(reading(markup))
+  // Files are recorded at natural speed; the 0.9 default setting maps to 1×.
+  if (playFile('ja', text, rate / 0.9, onEnd, () => speakJaTts(text, rate, onEnd))) return
+  speakJaTts(text, rate, onEnd)
+}
+
+function speakJaTts(text: string, rate: number, onEnd?: () => void) {
+  if (typeof speechSynthesis === 'undefined') { onEnd?.(); return }
   if (!jaVoice) pickVoice()
-  speechSynthesis.cancel()
-  const text = reading(markup).replace(/[〜~]/g, '')
+  stopAll()
   const u = new SpeechSynthesisUtterance(text)
   u.lang = 'ja-JP'
   if (jaVoice) u.voice = jaVoice
@@ -100,8 +136,16 @@ export function useVoiceFor(prefix: 'en' | 'bn'): 'loading' | 'ok' | 'none' {
 }
 
 export function speakIn(text: string, prefix: 'en' | 'bn', rate = 0.95, onEnd?: () => void) {
-  if (typeof speechSynthesis === 'undefined') return
-  speechSynthesis.cancel()
+  if (prefix === 'en') {
+    const t = enSpoken(text)
+    if (playFile('en', t, 1, onEnd, () => speakInTts(t, prefix, rate, onEnd))) return
+  }
+  speakInTts(text, prefix, rate, onEnd)
+}
+
+function speakInTts(text: string, prefix: 'en' | 'bn', rate: number, onEnd?: () => void) {
+  if (typeof speechSynthesis === 'undefined') { onEnd?.(); return }
+  stopAll()
   const u = new SpeechSynthesisUtterance(text)
   u.lang = prefix === 'bn' ? 'bn-BD' : 'en-US'
   const v = pickFor(prefix)

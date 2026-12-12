@@ -1,15 +1,22 @@
-import type { Lang, Tri } from '../data/types'
+import type { Lang, Tri } from '../courses/types'
 import { useSettings } from '../state/store'
 import { toBnDigits } from '../lib/text'
 
 const dict = {
   appName: { en: 'Bhasha', bn: 'ভাষা', ja: 'Bhasha（ভাষা）' },
   course: { en: 'Japanese · N5', bn: 'জাপানি · N5', ja: '日本語・N5' },
-  appTag: { en: 'An N5 companion to Minna no Nihongo I', bn: 'মিন্না নো নিহোঙ্গো I-এর সহায়ক N5 প্ল্যাটফর্ম', ja: 'みんなの日本語 初級I 準拠・N5 学習' },
+  appTag: { en: 'Japanese N5 course, following the order of Minna no Nihongo I', bn: 'জাপানি N5 কোর্স, মিন্না নো নিহোঙ্গো I-এর ক্রম অনুযায়ী', ja: '日本語N5コース（『みんなの日本語 初級I』準拠）' },
   demo: { en: 'Demo build', bn: 'ডেমো সংস্করণ', ja: 'デモ版' },
   nav_home: { en: 'Today', bn: 'আজ', ja: '今日' },
   nav_path: { en: 'Learning path', bn: 'শেখার পথ', ja: '学習の道のり' },
-  nav_lesson: { en: 'Lesson 1', bn: 'পাঠ ১', ja: '第1課' },
+  nav_lesson: { en: 'Current lesson', bn: 'চলতি পাঠ', ja: '学習中の課' },
+  kanjiKnown: { en: 'known', bn: 'জানা', ja: '習得' },
+  strokes: { en: 'strokes', bn: 'টি স্ট্রোক', ja: '画' },
+  onReading: { en: 'On reading', bn: 'অন পাঠ', ja: '音読み' },
+  kunReading: { en: 'Kun reading', bn: 'কুন পাঠ', ja: '訓読み' },
+  kanjiQuizPrompt: { en: 'What does this kanji mean?', bn: 'এই কানজির অর্থ কী?', ja: 'この漢字の意味は？' },
+  nav_kanji: { en: 'Kanji studio', bn: 'কানজি স্টুডিও', ja: '漢字スタジオ' },
+  lessons: { en: 'Lessons', bn: 'পাঠ', ja: '第' },
   nav_vocab: { en: 'Vocabulary studio', bn: 'শব্দভান্ডার স্টুডিও', ja: '語彙スタジオ' },
   nav_review: { en: 'Revision centre', bn: 'রিভিশন কেন্দ্র', ja: '復習センター' },
   nav_kana: { en: 'Kana studio', bn: 'কানা স্টুডিও', ja: 'かなスタジオ' },
@@ -42,7 +49,7 @@ const dict = {
   wordsMet: { en: 'Words introduced', bn: 'শেখা শুরু হয়েছে এমন শব্দ', ja: '学習を始めた語' },
   wordsMastered: { en: 'Words mastered (21+ day interval)', bn: 'আয়ত্ত শব্দ (২১+ দিনের বিরতি)', ja: '定着した語（間隔21日以上）' },
   grammarStudied: { en: 'Grammar points studied', bn: 'পড়া ব্যাকরণ বিষয়', ja: '学習した文法' },
-  bestScore: { en: 'Lesson 1 test, best score', bn: 'পাঠ ১ পরীক্ষা, সর্বোচ্চ নম্বর', ja: '第1課テスト 最高点' },
+  bestScore: { en: 'Current lesson test, best score', bn: 'চলতি পাঠের পরীক্ষা, সর্বোচ্চ নম্বর', ja: 'テスト 最高点' },
   practiceAccuracy: { en: 'Exercise accuracy (first try)', bn: 'অনুশীলনে নির্ভুলতা (প্রথম চেষ্টায়)', ja: '練習の正答率（1回目）' },
   kanaKnown: { en: 'Kana recognised correctly', bn: 'সঠিকভাবে চেনা কানা', ja: '正しく読めたかな' },
   studyToday: { en: 'Active study today', bn: 'আজ সক্রিয় পড়ার সময়', ja: '今日の学習時間' },
@@ -114,7 +121,7 @@ const dict = {
   // vocab studio
   search: { en: 'Search in Japanese, romaji, English or Bangla', bn: 'জাপানি, রোমাজি, ইংরেজি বা বাংলায় খুঁজুন', ja: '日本語・ローマ字・英語・ベンガル語で検索' },
   deck: { en: 'Deck', bn: 'ডেক', ja: 'デッキ' },
-  deckAll: { en: 'Lesson 1 — all words', bn: 'পাঠ ১ — সব শব্দ', ja: '第1課 すべて' },
+  deckAll: { en: 'All words', bn: 'সব শব্দ', ja: 'すべての語' },
   deckBookmarks: { en: 'Bookmarked', bn: 'বুকমার্ক করা', ja: 'ブックマーク' },
   deckDifficult: { en: 'Difficult', bn: 'কঠিন', ja: '苦手' },
   mode_list: { en: 'Word list', bn: 'শব্দ তালিকা', ja: '単語リスト' },
@@ -155,7 +162,7 @@ const dict = {
   lapses: { en: 'Forgotten at least once', bn: 'অন্তত একবার ভুলেছেন', ja: '忘れたことがある' },
   forecast: { en: 'Coming up — next 7 days', bn: 'সামনের ৭ দিনে', ja: '今後7日間の予定' },
   sessionDone: { en: 'Queue cleared for today.', bn: 'আজকের তালিকা শেষ।', ja: '今日の復習は終わりです。' },
-  notIntroduced: { en: 'words of Lesson 1 not yet introduced', bn: 'টি পাঠ ১-এর শব্দ এখনও শুরু হয়নি', ja: '語がまだ未学習です（第1課）' },
+  notIntroduced: { en: 'words not yet introduced', bn: 'টি শব্দ এখনও শুরু হয়নি', ja: '語がまだ未学習です' },
   introduceAll: { en: 'Add them to today’s queue', bn: 'আজকের তালিকায় যোগ করুন', ja: '今日の復習に追加' },
   srsExplain: { en: 'Scheduling uses the SM-2 algorithm: each rating changes when the word comes back. “Forgot” brings it back today.', bn: 'SM-2 পদ্ধতিতে সময় ঠিক হয়: আপনার রেটিং অনুযায়ী শব্দটি আবার কবে আসবে তা বদলায়। ‘ভুলে গেছি’ দিলে আজই আবার আসবে।', ja: 'SM-2方式で次回の復習日を決めます。「忘れた」は今日もう一度出てきます。' },
   // kana
@@ -180,7 +187,7 @@ const dict = {
   reset: { en: 'Reset all progress', bn: 'সব অগ্রগতি মুছে ফেলুন', ja: '進捗をリセット' },
   resetConfirm: { en: 'Erase all progress in this browser? This cannot be undone.', bn: 'এই ব্রাউজারের সব অগ্রগতি মুছে ফেলবেন? এটি ফেরানো যাবে না।', ja: 'このブラウザの進捗をすべて消去しますか？元に戻せません。' },
   sample: { en: 'Preview', bn: 'নমুনা', ja: 'プレビュー' },
-  path_intro: { en: 'The order follows Minna no Nihongo I. Lesson 1 is fully built in this demo; the other 24 show the grammar each lesson will teach.', bn: 'ক্রমটি মিন্না নো নিহোঙ্গো I অনুযায়ী। এই ডেমোতে পাঠ ১ সম্পূর্ণ তৈরি; বাকি ২৪টিতে প্রতিটি পাঠের ব্যাকরণ দেখানো হয়েছে।', ja: '順番は『みんなの日本語 初級I』に沿っています。デモでは第1課のみ学習できます。' },
+  path_intro: { en: 'The order follows Minna no Nihongo I. Lessons 1–5 are fully built in this demo; the rest show the grammar each lesson will teach.', bn: 'ক্রমটি মিন্না নো নিহোঙ্গো I অনুযায়ী। এই ডেমোতে পাঠ ১–৫ সম্পূর্ণ তৈরি; বাকিগুলোতে প্রতিটি পাঠের ব্যাকরণ দেখানো হয়েছে।', ja: '順番は『みんなの日本語 初級I』に沿っています。デモでは第1〜5課を学習できます。' },
   pron: { en: 'Pronunciation guide', bn: 'উচ্চারণ নির্দেশিকা', ja: '発音ガイド' },
   pronHint: { en: 'How to say it, written in English and Bangla letters', bn: 'কীভাবে বলবেন — ইংরেজি ও বাংলা অক্ষরে লেখা', ja: '英語とベンガル文字で読み方を表示' },
   sayEn: { en: 'Say it like (English)', bn: 'ইংরেজিতে উচ্চারণ', ja: '英語式の読み' },
@@ -191,7 +198,7 @@ const dict = {
   playBn: { en: 'Hear the Bangla meaning', bn: 'বাংলা অর্থ শুনুন', ja: 'ベンガル語の意味を聞く' },
   noVoiceEn: { en: 'No English voice is installed in this browser.', bn: 'এই ব্রাউজারে ইংরেজি কণ্ঠস্বর নেই।', ja: 'このブラウザには英語の音声がありません。' },
   noVoiceBn: { en: 'No Bangla voice is installed in this browser. Microsoft Edge includes one.', bn: 'এই ব্রাউজারে বাংলা কণ্ঠস্বর নেই। Microsoft Edge-এ বাংলা কণ্ঠ আছে।', ja: 'このブラウザにはベンガル語の音声がありません（Edgeにはあります）。' },
-  ttsNote: { en: 'Japanese audio is the browser’s computer voice, not a native-speaker recording.', bn: 'জাপানি অডিওটি ব্রাউজারের কম্পিউটার-কণ্ঠ, স্থানীয় ভাষাভাষীর রেকর্ডিং নয়।', ja: '日本語の音声はブラウザの合成音声です（ネイティブ録音ではありません）。' },
+  ttsNote: { en: 'Japanese audio: VOICEVOX:四国めたん (synthetic voice, not a native-speaker recording).', bn: 'জাপানি অডিও: VOICEVOX:四国めたん (কৃত্রিম কণ্ঠ, স্থানীয় ভাষাভাষীর রেকর্ডিং নয়)।', ja: '音声：VOICEVOX:四国めたん（合成音声です）' },
   grammarPoints: { en: 'Grammar points', bn: 'ব্যাকরণ বিষয়', ja: '文法項目' },
 } satisfies Record<string, Record<Lang, string>>
 

@@ -1,4 +1,4 @@
-import type { LessonOutline } from './types'
+import type { LessonOutline } from '../types'
 
 // Lesson scope and grammar order checked against the contents pages of
 // "Minna no Nihongo I — Translation & Grammatical Notes" (English, 1998).

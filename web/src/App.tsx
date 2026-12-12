@@ -9,6 +9,8 @@ import LessonPage from './pages/Lesson'
 import VocabStudio from './pages/VocabStudio'
 import Review from './pages/Review'
 import KanaStudio from './pages/KanaStudio'
+import KanjiStudio from './pages/KanjiStudio'
+import { getLesson } from './courses'
 import Settings from './pages/Settings'
 import { Link } from './components/router'
 
@@ -32,7 +34,7 @@ function Routes() {
       page = <Path focus={b ? Number(b) : undefined} />
       break
     case 'lesson':
-      page = b === '1' ? <LessonPage tab={c} /> : <NotFound />
+      page = getLesson(Number(b)) ? <LessonPage key={b} n={Number(b)} tab={c} /> : <NotFound />
       break
     case 'vocab':
       page = <VocabStudio query={query} />
@@ -42,6 +44,9 @@ function Routes() {
       break
     case 'kana':
       page = <KanaStudio />
+      break
+    case 'kanji':
+      page = <KanjiStudio />
       break
     case 'settings':
       page = <Settings />
@@ -64,7 +69,7 @@ function NotFound() {
   return (
     <div className="mx-auto max-w-xl px-6 py-24 text-center">
       <p lang="ja" className="font-display text-5xl text-shu">迷子</p>
-      <p className="mt-4 text-ink-2">This page does not exist in the demo. Only Lesson 1 is built so far.</p>
+      <p className="mt-4 text-ink-2">This page does not exist in the demo. Lessons 1–5 are built so far.</p>
       <Link to="/" className="btn btn-primary mt-6">Back to Today</Link>
     </div>
   )

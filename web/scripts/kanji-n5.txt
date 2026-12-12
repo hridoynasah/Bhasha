@@ -1,0 +1,96 @@
+# ch|strokes|en|bn|on|kun|word1 ja|romaji|en|bn;word2 ja|romaji|en|bn   (— = none)
+一|1|one|এক|イチ,イツ|ひと(つ)|{一|いち}|ichi|one|এক;{一|ひと}つ|hitotsu|one (thing)|একটা
+二|2|two|দুই|ニ|ふた(つ)|{二|に}|ni|two|দুই;{二|ふた}つ|futatsu|two (things)|দুটো
+三|3|three|তিন|サン|みっ(つ)|{三|さん}|san|three|তিন;{三|みっ}つ|mittsu|three (things)|তিনটা
+四|5|four|চার|シ|よ,よん,よっ(つ)|{四|よん}|yon|four|চার;{四|よっ}つ|yottsu|four (things)|চারটা
+五|4|five|পাঁচ|ゴ|いつ(つ)|{五|ご}|go|five|পাঁচ;{五|いつ}つ|itsutsu|five (things)|পাঁচটা
+六|4|six|ছয়|ロク|むっ(つ)|{六|ろく}|roku|six|ছয়;{六|むっ}つ|muttsu|six (things)|ছয়টা
+七|2|seven|সাত|シチ|なな|{七|なな}|nana|seven|সাত;{七時|しちじ}|shichi-ji|7 o’clock|৭টা
+八|2|eight|আট|ハチ|やっ(つ)|{八|はち}|hachi|eight|আট;{八|やっ}つ|yattsu|eight (things)|আটটা
+九|2|nine|নয়|キュウ,ク|ここの(つ)|{九|きゅう}|kyū|nine|নয়;{九時|くじ}|ku-ji|9 o’clock|৯টা
+十|2|ten|দশ|ジュウ|とお|{十|じゅう}|jū|ten|দশ;{十|とお}|tō|ten (things)|দশটা
+百|6|hundred|একশো|ヒャク|—|{百円|ひゃくえん}|hyaku-en|100 yen|১০০ ইয়েন;{三百|さんびゃく}|sanbyaku|300|৩০০
+千|3|thousand|হাজার|セン|ち|{千円|せんえん}|sen-en|1,000 yen|১০০০ ইয়েন;{三千|さんぜん}|sanzen|3,000|৩০০০
+万|3|ten thousand|দশ হাজার|マン|—|{一万円|いちまんえん}|ichiman-en|10,000 yen|১০,০০০ ইয়েন;{万|まん}|man|ten thousand|দশ হাজার
+円|4|yen, circle|ইয়েন, বৃত্ত|エン|まる(い)|{百円|ひゃくえん}|hyaku-en|100 yen|১০০ ইয়েন;{円|まる}い|marui|round|গোল
+日|4|day, sun|দিন, সূর্য|ニチ,ジツ|ひ,か|{日曜日|にちようび}|nichiyōbi|Sunday|রবিবার;{日本|にほん}|Nihon|Japan|জাপান
+月|4|moon, month|চাঁদ, মাস|ゲツ,ガツ|つき|{月曜日|げつようび}|getsuyōbi|Monday|সোমবার;{四月|しがつ}|shigatsu|April|এপ্রিল
+火|4|fire|আগুন|カ|ひ|{火曜日|かようび}|kayōbi|Tuesday|মঙ্গলবার;{火|ひ}|hi|fire|আগুন
+水|4|water|পানি|スイ|みず|{水曜日|すいようび}|suiyōbi|Wednesday|বুধবার;{水|みず}|mizu|water|পানি
+木|4|tree|গাছ|モク,ボク|き|{木曜日|もくようび}|mokuyōbi|Thursday|বৃহস্পতিবার;{木|き}|ki|tree|গাছ
+金|8|gold, money|সোনা, টাকা|キン|かね|{金曜日|きんようび}|kin’yōbi|Friday|শুক্রবার;お{金|かね}|okane|money|টাকা
+土|3|earth, soil|মাটি|ド,ト|つち|{土曜日|どようび}|doyōbi|Saturday|শনিবার;{土|つち}|tsuchi|soil|মাটি
+年|6|year|বছর|ネン|とし|{今年|ことし}|kotoshi|this year|এ বছর;{来年|らいねん}|rainen|next year|আগামী বছর
+時|10|time, hour|সময়, ঘণ্টা|ジ|とき|{何時|なんじ}|nanji|what time|কয়টা;{時計|とけい}|tokei|clock|ঘড়ি
+分|4|minute, part, understand|মিনিট, ভাগ, বোঝা|フン,ブン|わ(かる)|{十分|じゅっぷん}|juppun|10 minutes|১০ মিনিট;{分|わ}かります|wakarimasu|understand|বুঝি
+半|5|half|অর্ধেক, সাড়ে|ハン|なか(ば)|{半分|はんぶん}|hanbun|half|অর্ধেক;{七時半|しちじはん}|shichi-ji han|7:30|সাড়ে ৭টা
+午|4|noon|দুপুর|ゴ|—|{午前|ごぜん}|gozen|a.m.|পূর্বাহ্ন;{午後|ごご}|gogo|p.m.|অপরাহ্ন
+今|4|now|এখন|コン|いま|{今|いま}|ima|now|এখন;{今週|こんしゅう}|konshū|this week|এই সপ্তাহ
+毎|6|every|প্রতি|マイ|—|{毎日|まいにち}|mainichi|every day|প্রতিদিন;{毎朝|まいあさ}|maiasa|every morning|প্রতি সকালে
+週|11|week|সপ্তাহ|シュウ|—|{来週|らいしゅう}|raishū|next week|আগামী সপ্তাহ;{先週|せんしゅう}|senshū|last week|গত সপ্তাহ
+何|7|what|কী|カ|なに,なん|{何|なん}ですか|nan desu ka|what is it?|কী?;{何時|なんじ}|nanji|what time|কয়টা
+人|2|person|মানুষ|ジン,ニン|ひと|{日本人|にほんじん}|Nihon-jin|Japanese person|জাপানি;あの{人|ひと}|ano hito|that person|ওই লোক
+男|7|man|পুরুষ|ダン|おとこ|{男|おとこ}の{人|ひと}|otoko no hito|man|পুরুষ লোক;{男性|だんせい}|dansei|male|পুরুষ
+女|3|woman|নারী|ジョ|おんな|{女|おんな}の{人|ひと}|onna no hito|woman|মহিলা;{女性|じょせい}|josei|female|নারী
+子|3|child|শিশু|シ|こ|{子|こ}ども|kodomo|child|শিশু;{女|おんな}の{子|こ}|onna no ko|girl|মেয়ে
+父|4|father|বাবা|フ|ちち|{父|ちち}|chichi|(my) father|(আমার) বাবা;お{父|とう}さん|otōsan|father|বাবা
+母|5|mother|মা|ボ|はは|{母|はは}|haha|(my) mother|(আমার) মা;お{母|かあ}さん|okāsan|mother|মা
+友|4|friend|বন্ধু|ユウ|とも|{友達|ともだち}|tomodachi|friend|বন্ধু;{友人|ゆうじん}|yūjin|friend (formal)|বন্ধু
+先|6|ahead, previous|আগে|セン|さき|{先生|せんせい}|sensei|teacher|শিক্ষক;{先週|せんしゅう}|senshū|last week|গত সপ্তাহ
+生|5|life, birth|জীবন, জন্ম|セイ,ショウ|い(きる),う(まれる)|{学生|がくせい}|gakusei|student|শিক্ষার্থী;{先生|せんせい}|sensei|teacher|শিক্ষক
+学|8|study, learning|শিক্ষা|ガク|まな(ぶ)|{大学|だいがく}|daigaku|university|বিশ্ববিদ্যালয়;{学校|がっこう}|gakkō|school|স্কুল
+校|10|school|বিদ্যালয়|コウ|—|{学校|がっこう}|gakkō|school|স্কুল;{高校|こうこう}|kōkō|high school|উচ্চ বিদ্যালয়
+語|14|word, language|ভাষা|ゴ|かた(る)|{日本語|にほんご}|Nihongo|Japanese|জাপানি ভাষা;{英語|えいご}|Eigo|English|ইংরেজি
+本|5|book, origin|বই, মূল|ホン|もと|{本|ほん}|hon|book|বই;{日本|にほん}|Nihon|Japan|জাপান
+国|8|country|দেশ|コク|くに|{国|くに}|kuni|country|দেশ;{中国|ちゅうごく}|Chūgoku|China|চীন
+名|6|name|নাম|メイ|な|{名前|なまえ}|namae|name|নাম;{有名|ゆうめい}|yūmei|famous|বিখ্যাত
+大|3|big|বড়|ダイ,タイ|おお(きい)|{大|おお}きい|ōkii|big|বড়;{大学|だいがく}|daigaku|university|বিশ্ববিদ্যালয়
+小|3|small|ছোট|ショウ|ちい(さい),こ|{小|ちい}さい|chiisai|small|ছোট;{小学校|しょうがっこう}|shōgakkō|primary school|প্রাথমিক বিদ্যালয়
+中|4|middle, inside|মাঝ, ভেতর|チュウ|なか|{中|なか}|naka|inside|ভেতরে;{中国|ちゅうごく}|Chūgoku|China|চীন
+上|3|up, above|ওপর|ジョウ|うえ,あ(がる)|{上|うえ}|ue|above|ওপরে;{上手|じょうず}|jōzu|skilful|দক্ষ
+下|3|down, below|নিচ|カ,ゲ|した,さ(がる)|{下|した}|shita|below|নিচে;{地下鉄|ちかてつ}|chikatetsu|subway|মেট্রো
+左|5|left|বাম|サ|ひだり|{左|ひだり}|hidari|left|বাম;{左手|ひだりて}|hidarite|left hand|বাম হাত
+右|5|right|ডান|ウ,ユウ|みぎ|{右|みぎ}|migi|right|ডান;{右手|みぎて}|migite|right hand|ডান হাত
+前|9|before, front|আগে, সামনে|ゼン|まえ|{前|まえ}|mae|front|সামনে;{午前|ごぜん}|gozen|a.m.|পূর্বাহ্ন
+後|9|after, behind|পরে, পেছনে|ゴ,コウ|うし(ろ),あと|{午後|ごご}|gogo|p.m.|অপরাহ্ন;{後|うし}ろ|ushiro|behind|পেছনে
+外|5|outside|বাইরে|ガイ|そと|{外|そと}|soto|outside|বাইরে;{外国|がいこく}|gaikoku|foreign country|বিদেশ
+東|8|east|পূর্ব|トウ|ひがし|{東京|とうきょう}|Tōkyō|Tokyo|টোকিও;{東|ひがし}|higashi|east|পূর্ব
+西|6|west|পশ্চিম|セイ,サイ|にし|{西|にし}|nishi|west|পশ্চিম;{西口|にしぐち}|nishiguchi|west exit|পশ্চিম গেট
+南|9|south|দক্ষিণ|ナン|みなみ|{南|みなみ}|minami|south|দক্ষিণ;{南口|みなみぐち}|minamiguchi|south exit|দক্ষিণ গেট
+北|5|north|উত্তর|ホク|きた|{北|きた}|kita|north|উত্তর;{北口|きたぐち}|kitaguchi|north exit|উত্তর গেট
+山|3|mountain|পাহাড়|サン|やま|{山|やま}|yama|mountain|পাহাড়;{富士山|ふじさん}|Fujisan|Mt Fuji|ফুজি পর্বত
+川|3|river|নদী|セン|かわ|{川|かわ}|kawa|river|নদী;{小川|おがわ}|ogawa|stream|ছোট নদী
+天|4|heaven, sky|আকাশ|テン|あま|{天気|てんき}|tenki|weather|আবহাওয়া;{天国|てんごく}|tengoku|heaven|স্বর্গ
+気|6|spirit, air|মন, বাতাস|キ,ケ|—|{元気|げんき}|genki|healthy, well|ভালো আছি;{電気|でんき}|denki|electricity|বিদ্যুৎ
+雨|8|rain|বৃষ্টি|ウ|あめ|{雨|あめ}|ame|rain|বৃষ্টি;{大雨|おおあめ}|ōame|heavy rain|ভারী বৃষ্টি
+電|13|electricity|বিদ্যুৎ|デン|—|{電車|でんしゃ}|densha|train|ট্রেন;{電話|でんわ}|denwa|telephone|ফোন
+車|7|car, vehicle|গাড়ি|シャ|くるま|{車|くるま}|kuruma|car|গাড়ি;{自転車|じてんしゃ}|jitensha|bicycle|সাইকেল
+駅|14|station|স্টেশন|エキ|—|{駅|えき}|eki|station|স্টেশন;{駅員|えきいん}|ekiin|station staff|স্টেশন কর্মী
+道|12|road, way|রাস্তা, পথ|ドウ|みち|{道|みち}|michi|road|রাস্তা;{北海道|ほっかいどう}|Hokkaidō|Hokkaido|হোক্কাইদো
+店|8|shop|দোকান|テン|みせ|{店|みせ}|mise|shop|দোকান;{店員|てんいん}|ten’in|shop assistant|দোকান কর্মী
+社|7|company, shrine|কোম্পানি, মন্দির|シャ|やしろ|{会社|かいしゃ}|kaisha|company|কোম্পানি;{社員|しゃいん}|shain|employee|কর্মী
+会|6|meet|দেখা করা|カイ|あ(う)|{会|あ}います|aimasu|meet|দেখা করি;{会社|かいしゃ}|kaisha|company|কোম্পানি
+食|9|eat, food|খাওয়া, খাবার|ショク|た(べる)|{食|た}べます|tabemasu|eat|খাই;{食堂|しょくどう}|shokudō|cafeteria|ক্যান্টিন
+飲|12|drink|পান করা|イン|の(む)|{飲|の}みます|nomimasu|drink|পান করি;{飲|の}み{物|もの}|nomimono|drink|পানীয়
+見|7|see, look|দেখা|ケン|み(る)|{見|み}ます|mimasu|see, watch|দেখি;{見物|けんぶつ}|kenbutsu|sightseeing|ঘুরে দেখা
+聞|14|hear, ask|শোনা, জিজ্ঞেস করা|ブン|き(く)|{聞|き}きます|kikimasu|listen, ask|শুনি, জিজ্ঞেস করি;{新聞|しんぶん}|shinbun|newspaper|খবরের কাগজ
+読|14|read|পড়া|ドク|よ(む)|{読|よ}みます|yomimasu|read|পড়ি;{読書|どくしょ}|dokusho|reading|বই পড়া
+書|10|write|লেখা|ショ|か(く)|{書|か}きます|kakimasu|write|লিখি;{辞書|じしょ}|jisho|dictionary|অভিধান
+話|13|talk|কথা বলা|ワ|はな(す),はなし|{話|はな}します|hanashimasu|speak|কথা বলি;{電話|でんわ}|denwa|telephone|ফোন
+買|12|buy|কেনা|バイ|か(う)|{買|か}います|kaimasu|buy|কিনি;{買|か}い{物|もの}|kaimono|shopping|কেনাকাটা
+行|6|go|যাওয়া|コウ,ギョウ|い(く)|{行|い}きます|ikimasu|go|যাই;{銀行|ぎんこう}|ginkō|bank|ব্যাংক
+来|7|come|আসা|ライ|く(る),き(ます)|{来|き}ます|kimasu|come|আসি;{来年|らいねん}|rainen|next year|আগামী বছর
+休|6|rest|বিশ্রাম|キュウ|やす(む)|{休|やす}みます|yasumimasu|rest|বিশ্রাম নিই;{休|やす}み|yasumi|holiday|ছুটি
+入|2|enter|ঢোকা|ニュウ|はい(る),い(れる)|{入|はい}ります|hairimasu|enter|ঢুকি;{入口|いりぐち}|iriguchi|entrance|প্রবেশপথ
+出|5|exit, go out|বের হওয়া|シュツ|で(る),だ(す)|{出|で}ます|demasu|go out|বের হই;{出口|でぐち}|deguchi|exit|বের হওয়ার পথ
+口|3|mouth|মুখ|コウ|くち|{口|くち}|kuchi|mouth|মুখ;{入口|いりぐち}|iriguchi|entrance|প্রবেশপথ
+目|5|eye|চোখ|モク|め|{目|め}|me|eye|চোখ;{一日目|いちにちめ}|ichinichime|the first day|প্রথম দিন
+耳|6|ear|কান|ジ|みみ|{耳|みみ}|mimi|ear|কান;{耳鼻科|じびか}|jibika|ENT clinic|নাক-কান-গলা বিভাগ
+手|4|hand|হাত|シュ|て|{手|て}|te|hand|হাত;{上手|じょうず}|jōzu|skilful|দক্ষ
+足|7|foot, leg, enough|পা, যথেষ্ট|ソク|あし,た(りる)|{足|あし}|ashi|foot, leg|পা;{一足|いっそく}|issoku|a pair (of shoes)|এক জোড়া
+白|5|white|সাদা|ハク|しろ(い)|{白|しろ}い|shiroi|white|সাদা;{白紙|はくし}|hakushi|blank paper|সাদা কাগজ
+高|10|high, expensive|উঁচু, দামি|コウ|たか(い)|{高|たか}い|takai|tall, expensive|উঁচু, দামি;{高校|こうこう}|kōkō|high school|উচ্চ বিদ্যালয়
+安|6|cheap, peaceful|সস্তা, শান্ত|アン|やす(い)|{安|やす}い|yasui|cheap|সস্তা;{安心|あんしん}|anshin|relief|নিশ্চিন্ত
+新|13|new|নতুন|シン|あたら(しい)|{新|あたら}しい|atarashii|new|নতুন;{新聞|しんぶん}|shinbun|newspaper|খবরের কাগজ
+古|5|old|পুরোনো|コ|ふる(い)|{古|ふる}い|furui|old|পুরোনো;{中古|ちゅうこ}|chūko|second-hand|ব্যবহৃত
+長|8|long, chief|লম্বা, প্রধান|チョウ|なが(い)|{長|なが}い|nagai|long|লম্বা;{社長|しゃちょう}|shachō|company president|কোম্পানির প্রধান

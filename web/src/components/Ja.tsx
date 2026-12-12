@@ -1,9 +1,9 @@
 import { Fragment, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Volume2 } from 'lucide-react'
-import type { JaSentence, Tri } from '../data/types'
+import type { JaSentence, Tri } from '../courses/types'
 import { parseRuby } from '../lib/text'
-import { speak, useJaVoice } from '../lib/speech'
+import { hasJaAudio, speak, useJaVoice } from '../lib/speech'
 import { useSettings } from '../state/store'
 import { useT } from '../i18n/ui'
 import { MeaningAudio, PronLine } from './Pron'
@@ -54,7 +54,7 @@ export function AudioButton({ text, size = 'md', label }: { text: string; size?:
   const [playing, setPlaying] = useState(false)
   const dims = size === 'sm' ? 'h-7 w-7' : size === 'lg' ? 'h-12 w-12' : 'h-9 w-9'
   const icon = size === 'sm' ? 14 : size === 'lg' ? 22 : 17
-  const disabled = voice === 'none'
+  const disabled = voice === 'none' && !hasJaAudio(text)
   return (
     <motion.button
       type="button"

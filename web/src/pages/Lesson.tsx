@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Bookmark, BookmarkCheck, Check, ChevronDown, Eye, EyeOff, Mic, Pause, Play } from 'lucide-react'
-import lesson01 from '../data/lesson01'
-import type { Exercise, GrammarPoint, Person, VocabItem } from '../data/types'
+import { findWord, getLesson } from '../courses'
+import type { Exercise, GrammarPoint, Lesson, Person, VocabItem } from '../courses/types'
 import { useSettings, useStore } from '../state/store'
 import { useT, type UIKey } from '../i18n/ui'
 import { AudioButton, Explain, Ja, Sentence } from '../components/Ja'
@@ -15,11 +15,14 @@ import { lessonSections, type SectionKey } from '../lib/progress'
 import { getRecognizer, recognitionSupported, speak } from '../lib/speech'
 import { normJa, similarity, surface } from '../lib/text'
 
-const L = lesson01
+// The lesson being shown. LessonPage is keyed by lesson number (see App), so
+// it remounts on change and every child below reads the same lesson.
+let L: Lesson = getLesson(1)!
 type Tab = 'overview' | SectionKey
 const tabs: Tab[] = ['overview', 'vocab', 'grammar', 'conversation', 'reading', 'listening', 'practice', 'test']
 
-export default function LessonPage({ tab: tabParam }: { tab?: string }) {
+export default function LessonPage({ n, tab: tabParam }: { n: number; tab?: string }) {
+  L = getLesson(n)!
   const tab: Tab = (tabs as string[]).includes(tabParam ?? '') ? (tabParam as Tab) : 'overview'
   const { t, pick, num } = useT()
   const { state } = useStore()
@@ -29,12 +32,12 @@ export default function LessonPage({ tab: tabParam }: { tab?: string }) {
     <div className="mx-auto max-w-5xl px-5 pt-8 pb-16 md:px-10 md:pt-12">
       <header className="mb-6">
         <div className="eyebrow">
-          <Link to="/path" className="hover:text-ink">{t('nav_path')}</Link> / {t("lesson")} {num(1)}
+          <Link to="/path" className="hover:text-ink">{t('nav_path')}</Link> / {t("lesson")} {num(L.number)}
         </div>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="flex items-baseline gap-3">
-              <span lang="ja" className="font-display text-xl text-shu">第1課</span>
+              <span lang="ja" className="font-display text-xl text-shu">第{L.number}課</span>
               <h1><Ja m={L.titleJa} className="font-display text-4xl md:text-5xl text-ink" /></h1>
             </div>
             <div className="mt-1 font-serif text-xl text-ink-2">{pick(L.title)}</div>
@@ -53,7 +56,7 @@ export default function LessonPage({ tab: tabParam }: { tab?: string }) {
           return (
             <Link
               key={k}
-              to={`/lesson/1/${k}`}
+              to={`/lesson/${L.number}/${k}`}
               role="tab"
               aria-selected={active}
               className={`relative flex shrink-0 items-center gap-1.5 px-3 py-3 text-[0.9rem] transition-colors ${active ? 'text-ink font-medium' : 'text-ink-3 hover:text-ink'}`}
@@ -86,7 +89,7 @@ function NextSection({ to }: { to: Tab }) {
   const { t } = useT()
   return (
     <div className="mt-10 flex justify-end">
-      <Link to={`/lesson/1/${to}`} className="btn btn-ghost">
+      <Link to={`/lesson/${L.number}/${to}`} className="btn btn-ghost">
         {t(`tab_${to}` as UIKey)} <ArrowRight size={16} />
       </Link>
     </div>
@@ -138,7 +141,7 @@ function Overview() {
             </li>
           ))}
         </ul>
-        <Link to="/lesson/1/vocab" className="btn btn-primary mt-6">
+        <Link to={`/lesson/${L.number}/vocab`} className="btn btn-primary mt-6">
           {t('tab_vocab')} <ArrowRight size={16} />
         </Link>
       </section>
@@ -147,7 +150,7 @@ function Overview() {
 }
 
 /* ---------------- Vocabulary ---------------- */
-const catOrder: VocabItem['category'][] = ['pronoun', 'suffix', 'occupation', 'place', 'question', 'answer', 'expression', 'country']
+const catOrder: VocabItem['category'][] = ['pronoun', 'demonstrative', 'person', 'thing', 'verb', 'transport', 'time', 'number', 'suffix', 'occupation', 'place', 'question', 'answer', 'expression', 'country']
 const catLabel: Record<VocabItem['category'], { en: string; bn: string; ja: string }> = {
   pronoun: { en: 'People & pronouns', bn: 'ব্যক্তি ও সর্বনাম', ja: '人・代名詞' },
   person: { en: 'People', bn: 'ব্যক্তি', ja: '人' },
@@ -158,6 +161,12 @@ const catLabel: Record<VocabItem['category'], { en: string; bn: string; ja: stri
   answer: { en: 'Yes & no', bn: 'হ্যাঁ ও না', ja: 'はい・いいえ' },
   expression: { en: 'Expressions', bn: 'প্রকাশভঙ্গি', ja: '表現' },
   country: { en: 'Countries', bn: 'দেশ', ja: '国' },
+  demonstrative: { en: 'This, that & where', bn: 'এটা, ওটা, এখানে', ja: 'こそあど' },
+  thing: { en: 'Things', bn: 'জিনিসপত্র', ja: 'もの' },
+  time: { en: 'Time & days', bn: 'সময় ও দিন', ja: '時・日' },
+  verb: { en: 'Verbs', bn: 'ক্রিয়া', ja: '動詞' },
+  transport: { en: 'Getting around', bn: 'যাতায়াত', ja: '交通' },
+  number: { en: 'Numbers', bn: 'সংখ্যা', ja: '数' },
 }
 
 export function VocabRow({ w }: { w: VocabItem }) {
@@ -202,7 +211,7 @@ export function VocabRow({ w }: { w: VocabItem }) {
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                   <span className="eyebrow">{t('related')}</span>
                   {w.related.map((id) => {
-                    const r = L.vocab.find((x) => x.id === id)
+                    const r = findWord(id)
                     return r ? <Ja key={id} m={r.ja} className="rounded border border-line bg-sheet px-2 py-0.5" /> : null
                   })}
                 </div>
@@ -382,7 +391,7 @@ function ConversationTab() {
   const [hide, setHide] = useState(false)
   const [playing, setPlaying] = useState<number | null>(null)
   const stopRef = useRef(false)
-  const done = !!state.sections['l1:conversation']
+  const done = !!state.sections[`l${L.number}:conversation`]
 
   const playFrom = (i: number) => {
     if (i >= L.dialogue.lines.length || stopRef.current) return setPlaying(null)
@@ -437,10 +446,10 @@ function ConversationTab() {
       </ol>
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-        <button className={`btn ${done ? 'btn-ghost' : 'btn-primary'}`} onClick={() => markSection('l1:conversation', !done)} aria-pressed={done}>
+        <button className={`btn ${done ? 'btn-ghost' : 'btn-primary'}`} onClick={() => markSection(`l${L.number}:conversation`, !done)} aria-pressed={done}>
           {done && <Check size={16} className="text-matcha" />} {t('practisedDialogue')}
         </button>
-        <Link to="/lesson/1/reading" className="btn btn-ghost">{t('tab_reading')} <ArrowRight size={16} /></Link>
+        <Link to={`/lesson/${L.number}/reading`} className="btn btn-ghost">{t('tab_reading')} <ArrowRight size={16} /></Link>
       </div>
     </div>
   )
@@ -560,7 +569,7 @@ function SetWithSummary({ items, intro, next }: { items: Exercise[]; intro?: Rea
           <div className="mt-2 font-serif text-5xl text-ink tabular-nums">{num(result.ok)}<span className="text-2xl text-ink-3"> / {num(result.total)}</span></div>
           <div className="mt-6 flex justify-center gap-2">
             <button className="btn btn-ghost" onClick={() => { setResult(null); setRound((r) => r + 1) }}>{t('restart')}</button>
-            <Link to={`/lesson/1/${next}`} className="btn btn-primary">{t(`tab_${next}` as UIKey)} <ArrowRight size={16} /></Link>
+            <Link to={`/lesson/${L.number}/${next}`} className="btn btn-primary">{t(`tab_${next}` as UIKey)} <ArrowRight size={16} /></Link>
           </div>
         </motion.div>
       ) : (
@@ -601,7 +610,7 @@ function TestTab() {
           onFinish={(r) => {
             setRes(r)
             const p = Math.round((r.filter((x) => x.ok).length / L.assessment.length) * 100)
-            recordAssessment(1, p)
+            recordAssessment(L.number, p)
             setPhase('done')
           }}
         />
@@ -624,7 +633,7 @@ function TestTab() {
       <ul className="mx-auto mt-6 max-w-sm space-y-2 text-left">
         {bySkill.filter((b) => b.n).map((b) => (
           <li key={b.s} className="flex items-center gap-3 text-sm">
-            <Link to={`/lesson/1/${tabOf[b.s]}`} className={`w-24 hover:underline ${b.ok < b.n ? 'text-shu' : 'text-ink-2'}`}>{t(`tab_${tabOf[b.s]}` as UIKey)}</Link>
+            <Link to={`/lesson/${L.number}/${tabOf[b.s]}`} className={`w-24 hover:underline ${b.ok < b.n ? 'text-shu' : 'text-ink-2'}`}>{t(`tab_${tabOf[b.s]}` as UIKey)}</Link>
             <Bar value={b.ok / b.n} tone={b.ok === b.n ? 'matcha' : 'shu'} />
             <span className="w-12 text-right tabular-nums text-ink-3">{num(b.ok)}/{num(b.n)}</span>
           </li>

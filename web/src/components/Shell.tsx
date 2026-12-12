@@ -1,10 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { BookOpen, Layers, Menu, PenLine, RotateCcw, Route, Settings2, Sunrise, X } from 'lucide-react'
+import { BookOpen, Languages, Layers, Menu, PenLine, RotateCcw, Route, Settings2, Sunrise, X } from 'lucide-react'
+import { currentLesson } from '../courses'
+import { lessonSections } from '../lib/progress'
 import { Link } from './router'
 import { useStore } from '../state/store'
 import { langLabel, useT, type UIKey } from '../i18n/ui'
-import type { Lang } from '../data/types'
+import type { Lang } from '../courses/types'
 import { isDue } from '../lib/srs'
 
 const items: { to: string; key: UIKey; icon: typeof Sunrise; match: string }[] = [
@@ -14,6 +16,7 @@ const items: { to: string; key: UIKey; icon: typeof Sunrise; match: string }[] =
   { to: '/vocab', key: 'nav_vocab', icon: Layers, match: 'vocab' },
   { to: '/review', key: 'nav_review', icon: RotateCcw, match: 'review' },
   { to: '/kana', key: 'nav_kana', icon: PenLine, match: 'kana' },
+  { to: '/kanji', key: 'nav_kanji', icon: Languages, match: 'kanji' },
   { to: '/settings', key: 'nav_settings', icon: Settings2, match: 'settings' },
 ]
 
@@ -61,9 +64,11 @@ function NavList({ route, onNavigate }: { route: string[]; onNavigate?: () => vo
   const { t } = useT()
   const { state } = useStore()
   const due = Object.values(state.srs).filter(isDue).length
+  const cur = currentLesson((l) => { const x = lessonSections(state, l); return x.done === x.total }).number
   return (
     <nav aria-label="Main" className="flex flex-col gap-0.5">
-      {items.map(({ to, key, icon: Icon, match }) => {
+      {items.map(({ to: base, key, icon: Icon, match }) => {
+        const to = key === 'nav_lesson' ? `/lesson/${cur}` : base
         const active = (route[0] ?? '') === match
         return (
           <Link

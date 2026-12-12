@@ -1,4 +1,4 @@
-import type { Lesson } from '../data/types'
+import type { Lesson } from '../courses/types'
 import type { State } from '../state/store'
 import { isLearned, isMastered, today, addDays } from './srs'
 

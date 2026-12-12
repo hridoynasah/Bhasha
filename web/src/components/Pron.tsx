@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Turtle, Volume2 } from 'lucide-react'
 import { pronBn, pronEn, syllables } from '../lib/pron'
-import { speak, speakIn, useJaVoice, useVoiceFor } from '../lib/speech'
+import { hasEnAudio, hasJaAudio, speak, speakIn, useJaVoice, useVoiceFor } from '../lib/speech'
 import { useSettings } from '../state/store'
 import { useT } from '../i18n/ui'
 
@@ -31,17 +31,18 @@ export function MeaningAudio({ text, lang }: { text: string; lang: 'en' | 'bn' }
   const voice = useVoiceFor(lang)
   const { t } = useT()
   const [on, setOn] = useState(false)
-  const label = voice === 'none' ? t(lang === 'en' ? 'noVoiceEn' : 'noVoiceBn') : t(lang === 'en' ? 'playEn' : 'playBn')
+  const off = voice === 'none' && !(lang === 'en' && hasEnAudio(text))
+  const label = off ? t(lang === 'en' ? 'noVoiceEn' : 'noVoiceBn') : t(lang === 'en' ? 'playEn' : 'playBn')
   return (
     <button
       type="button"
-      disabled={voice === 'none'}
+      disabled={off}
       title={label}
       aria-label={label}
       onClick={(e) => {
         e.stopPropagation()
         setOn(true)
-        speakIn(text.replace(/\(.*?\)/g, ''), lang, 0.95, () => setOn(false))
+        speakIn(text, lang, 0.95, () => setOn(false))
       }}
       className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full align-middle transition-colors disabled:opacity-30 ${on ? 'text-shu' : 'text-ink-3 hover:text-ink'}`}
     >
@@ -137,7 +138,7 @@ export function SyllablePlayer({ ja, romaji }: { ja: string; romaji: string }) {
           )}
         </AnimatePresence>
       </div>
-      <p className="mt-2.5 text-[0.7rem] text-ink-3">{voice === 'none' ? t('noVoice') : t('ttsNote')}</p>
+      <p className="mt-2.5 text-[0.7rem] text-ink-3">{voice === 'none' && !hasJaAudio(ja) ? t('noVoice') : t('ttsNote')}</p>
     </div>
   )
 }

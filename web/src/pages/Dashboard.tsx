@@ -1,8 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, Check } from 'lucide-react'
-import lesson01 from '../data/lesson01'
-import { curriculum } from '../data/curriculum'
-import { allKana } from '../data/kana'
+import { allVocab, course, currentLesson, getLesson } from '../courses'
 import { useStore } from '../state/store'
 import { useT, type UIKey } from '../i18n/ui'
 import { Bar, PageHeader } from '../components/Shell'
@@ -16,14 +14,19 @@ const fade = (i: number) => ({ initial: { opacity: 0, y: 12 }, animate: { opacit
 export default function Dashboard() {
   const { state } = useStore()
   const { t, num, lang, pick } = useT()
+  const lesson01 = currentLesson((l) => { const x = lessonSections(state, l); return x.done === x.total })
+  const N = lesson01.number
   const sec = lessonSections(state, lesson01)
-  const vocab = vocabSummary(state, lesson01.vocab.map((w) => w.id))
+  const vocab = vocabSummary(state, allVocab.map((w) => w.id))
+  const grammarTotal = course.lessons.reduce((a, l) => a + l.grammar.length, 0)
+  const allKana = course.script.all
+  const curriculum = course.outline
   const allDue = Object.values(state.srs).filter((c) => c.due <= today()).length
   const acc = skillAccuracy(state)
   const totalFirst = Object.values(acc).reduce((a, b) => a + b.first, 0)
   const totalAttempted = Object.values(acc).reduce((a, b) => a + b.total, 0)
   const kanaRight = allKana.filter((k) => (state.kana[k.h]?.right ?? 0) > 0).length
-  const best = state.assessments.l1?.best
+  const best = state.assessments[`l${N}`]?.best
   const minutesToday = Math.round((state.study[today()] ?? 0) / 60)
   const st = streak(state)
   const locale = lang === 'bn' ? 'bn-BD' : lang === 'ja' ? 'ja-JP' : 'en-GB'
@@ -35,16 +38,16 @@ export default function Dashboard() {
   // Recommendation, derived only from stored progress.
   const rec: { text: UIKey; to: string; label: string } =
     vocab.introduced === 0
-      ? { text: 'startHere', to: '/lesson/1/vocab', label: `${t('lesson')} 1 · ${t('tab_vocab')}` }
+      ? { text: 'startHere', to: `/lesson/${N}/vocab`, label: `${t('lesson')} ${num(N)} · ${t('tab_vocab')}` }
       : allDue > 0
         ? { text: 'reviewNow', to: '/review', label: `${num(allDue)} ${t('dueToday')}` }
         : firstOpen
-          ? { text: 'continueWith', to: `/lesson/1/${tabFor[firstOpen]}`, label: t(`tab_${firstOpen === 'test' ? 'test' : firstOpen}` as UIKey) }
+          ? { text: 'continueWith', to: `/lesson/${N}/${tabFor[firstOpen]}`, label: t(`tab_${firstOpen === 'test' ? 'test' : firstOpen}` as UIKey) }
           : { text: 'continueWith', to: '/kana', label: t('nav_kana') }
 
   // Weak areas: skills under 70% first-try accuracy (min 3 attempts) and missed words.
   const weakSkills = Object.entries(acc).filter(([, v]) => v.total >= 3 && v.first / v.total < 0.7)
-  const weakWords = lesson01.vocab.filter((w) => state.difficult.includes(w.id)).slice(0, 6)
+  const weakWords = allVocab.filter((w) => state.difficult.includes(w.id)).slice(0, 6)
 
   const week = Array.from({ length: 7 }, (_, i) => {
     const d = addDays(today(), i - 6)
@@ -53,9 +56,9 @@ export default function Dashboard() {
   const weekMax = Math.max(10, ...week.map((w) => w.m))
 
   const ledger: { k: UIKey; v: string; sub?: string }[] = [
-    { k: 'wordsMet', v: `${num(vocab.introduced)}`, sub: `/ ${num(lesson01.vocab.length)}` },
+    { k: 'wordsMet', v: `${num(vocab.introduced)}`, sub: `/ ${num(allVocab.length)}` },
     { k: 'wordsMastered', v: num(vocab.mastered) },
-    { k: 'grammarStudied', v: num(state.grammarViewed.length), sub: `/ ${num(lesson01.grammar.length)}` },
+    { k: 'grammarStudied', v: num(state.grammarViewed.length), sub: `/ ${num(grammarTotal)}` },
     { k: 'practiceAccuracy', v: totalAttempted ? `${num(Math.round((totalFirst / totalAttempted) * 100))}%` : '—', sub: totalAttempted ? `(${num(totalAttempted)})` : t('notYet') },
     { k: 'bestScore', v: best !== undefined ? `${num(best)}%` : '—', sub: best === undefined ? t('notYet') : undefined },
     { k: 'kanaKnown', v: num(kanaRight), sub: `/ ${num(allKana.length)}` },
@@ -71,7 +74,7 @@ export default function Dashboard() {
         <div className="space-y-6">
           {/* Current lesson */}
           <motion.section {...fade(0)} className="sheet relative overflow-hidden p-6 md:p-8">
-            <span lang="ja" aria-hidden className="pointer-events-none absolute -right-4 -top-10 font-display text-[11rem] leading-none text-paper-2 select-none">一</span>
+            <span lang="ja" aria-hidden className="pointer-events-none absolute -right-4 -top-10 font-display text-[11rem] leading-none text-paper-2 select-none">{'一二三四五六七八九十'[N - 1] ?? N}</span>
             <div className="relative">
               <div className="eyebrow">{t('continueWith')}</div>
               <div className="mt-3 flex items-baseline gap-3">
@@ -85,7 +88,7 @@ export default function Dashboard() {
                   const f = Math.min(1, sec.frac[k])
                   return (
                     <li key={k}>
-                      <Link to={`/lesson/1/${tabFor[k]}`} className="group block">
+                      <Link to={`/lesson/${N}/${tabFor[k]}`} className="group block">
                         <div className="relative h-14 overflow-hidden rounded-md border border-line bg-[#fffdf8]">
                           <motion.div className={`absolute inset-x-0 bottom-0 ${f >= 1 ? 'bg-matcha' : 'bg-ink/80'}`} initial={{ height: 0 }} animate={{ height: `${f * 100}%` }} transition={{ duration: 0.9, delay: 0.2 }} />
                           {f >= 1 && <Check size={16} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-paper" />}
@@ -100,7 +103,7 @@ export default function Dashboard() {
                 <span className="text-sm text-ink-3">
                   {num(sec.done)} / {num(sec.total)} {t('sectionsDone')}
                 </span>
-                <Link to={firstOpen ? `/lesson/1/${tabFor[firstOpen]}` : '/lesson/1'} className="btn btn-primary">
+                <Link to={firstOpen ? `/lesson/${N}/${tabFor[firstOpen]}` : `/lesson/${N}`} className="btn btn-primary">
                   {t('open')} <ArrowRight size={16} />
                 </Link>
               </div>
@@ -209,11 +212,11 @@ export default function Dashboard() {
           {curriculum.map((l) => (
             <Link
               key={l.number}
-              to={l.available ? '/lesson/1' : `/path/${l.number}`}
+              to={l.available ? `/lesson/${l.number}` : `/path/${l.number}`}
               title={`${l.number}. ${pick(l.title)}`}
               className={`group relative aspect-square overflow-hidden rounded-md border ${l.available ? 'border-ink' : 'border-line bg-[repeating-linear-gradient(45deg,#e9e2d4_0_2px,transparent_2px_6px)]'}`}
             >
-              {l.available && <motion.div className="absolute inset-x-0 bottom-0 bg-ink" initial={{ height: 0 }} animate={{ height: `${sec.overall * 100}%` }} transition={{ duration: 1, delay: 0.5 }} />}
+              {l.available && <motion.div className="absolute inset-x-0 bottom-0 bg-ink" initial={{ height: 0 }} animate={{ height: `${(getLesson(l.number) ? lessonSections(state, getLesson(l.number)!).overall : 0) * 100}%` }} transition={{ duration: 1, delay: 0.5 }} />}
               <span className={`absolute inset-0 flex items-center justify-center text-sm tabular-nums ${l.available ? 'mix-blend-difference text-paper' : 'text-ink-3 group-hover:text-ink'}`}>{num(l.number)}</span>
             </Link>
           ))}

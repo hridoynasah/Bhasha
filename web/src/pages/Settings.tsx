@@ -1,5 +1,5 @@
 import { Download, Trash2 } from 'lucide-react'
-import lesson01 from '../data/lesson01'
+import { firstLesson as lesson01 } from '../courses'
 import { useStore, type Settings as S } from '../state/store'
 import { langLabel, useT, type UIKey } from '../i18n/ui'
 import { LangSwitch, PageHeader } from '../components/Shell'

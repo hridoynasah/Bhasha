@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import type { Lang } from '../data/types'
+import type { Lang } from '../courses/types'
 import { newCard, review, today, type Rating, type SrsCard } from '../lib/srs'
 
 // Local-first persistence. Everything the dashboard shows is derived from this

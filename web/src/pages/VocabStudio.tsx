@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion, useAnimationControls } from 'framer-motion'
 import { ArrowRight, Check, RotateCcw, Search, X } from 'lucide-react'
-import lesson01 from '../data/lesson01'
-import type { Lang, VocabItem } from '../data/types'
+import { allVocab } from '../courses'
+import type { Lang, VocabItem } from '../courses/types'
 import { useSettings, useStore } from '../state/store'
 import { useT, type UIKey } from '../i18n/ui'
 import { AudioButton, Ja, Sentence } from '../components/Ja'
@@ -48,9 +48,9 @@ export default function VocabStudio({ query }: { query: URLSearchParams }) {
   const [dir, setDir] = useState<Dir>(['ja', lang === 'bn' ? 'bn' : 'en'])
 
   const words = useMemo(() => {
-    if (deck === 'bookmarks') return lesson01.vocab.filter((w) => state.bookmarks.includes(w.id))
-    if (deck === 'difficult') return lesson01.vocab.filter((w) => state.difficult.includes(w.id))
-    return lesson01.vocab
+    if (deck === 'bookmarks') return allVocab.filter((w) => state.bookmarks.includes(w.id))
+    if (deck === 'difficult') return allVocab.filter((w) => state.difficult.includes(w.id))
+    return allVocab
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deck, deck === 'all' ? '' : deck === 'bookmarks' ? state.bookmarks.join() : state.difficult.join()])
 
@@ -58,7 +58,7 @@ export default function VocabStudio({ query }: { query: URLSearchParams }) {
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-8 md:px-10 md:py-12">
-      <PageHeader eyebrow={`${t("lesson")} ${num(1)} · ${num(lesson01.vocab.length)}`} title={t('nav_vocab')} titleJa="語彙" />
+      <PageHeader eyebrow={`${t("lessons")} ${num(1)}–${num(allVocab[allVocab.length - 1].lesson)} · ${num(allVocab.length)}`} title={t('nav_vocab')} titleJa="語彙" />
 
       <div className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-3">
         <div role="tablist" className="flex gap-1 rounded-full border border-line bg-sheet p-1">
@@ -264,7 +264,7 @@ function Quiz({ words, dir }: { words: VocabItem[]; dir: Dir }) {
   const controls = useAnimationControls()
   const [round, setRound] = useState(0)
   const qs = useMemo(() => {
-    const pool = lesson01.vocab
+    const pool = allVocab
     return shuffle(words).slice(0, 10).map((w) => {
       const distract = shuffle(pool.filter((x) => x.id !== w.id && x.category === w.category)).concat(shuffle(pool.filter((x) => x.id !== w.id && x.category !== w.category)))
       return { w, options: shuffle([w, ...distract.slice(0, 3)]) }

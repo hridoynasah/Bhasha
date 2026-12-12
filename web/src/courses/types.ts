@@ -23,6 +23,12 @@ export type Category =
   | 'suffix'
   | 'country'
   | 'answer'
+  | 'demonstrative'
+  | 'thing'
+  | 'time'
+  | 'verb'
+  | 'transport'
+  | 'number'
 
 export interface VocabItem {
   id: string
@@ -154,4 +160,43 @@ export interface LessonOutline {
   title: Tri
   grammar: string[]
   available: boolean
+}
+
+// ---------------------------------------------------------------------------
+// Course packs. The app shell, exercises, SRS and dashboard are language-
+// neutral; everything specific to one target language lives in a Course.
+// Field names such as `ja` hold target-language text (markup allowed).
+
+export interface ScriptChar {
+  h: string
+  k: string
+  romaji: string
+  bn: string
+  note?: Tri
+}
+
+export interface KanjiEntry {
+  ch: string
+  en: string
+  bn: string
+  on: string[]
+  kun: string[]
+  /** example words in ruby markup with meaning */
+  words: { ja: string; romaji: string; en: string; bn: string }[]
+  strokes: number
+}
+
+export interface Course {
+  id: string
+  /** BCP-47 code of the language taught, used for TTS and speech recognition */
+  speechLang: string
+  language: Tri & { native: string }
+  level: string
+  title: Tri
+  outline: LessonOutline[]
+  lessons: Lesson[]
+  /** basic script chart (kana for Japanese, hangul for Korean, …) */
+  script: { rows: { label: string; cells: (ScriptChar | null)[] }[]; all: ScriptChar[] }
+  /** optional character set (kanji for Japanese) */
+  characters?: KanjiEntry[]
 }

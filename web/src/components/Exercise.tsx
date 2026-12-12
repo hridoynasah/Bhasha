@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useAnimationControls } from 'framer-motion'
 import { Check, RotateCcw, X } from 'lucide-react'
-import type { ChoiceExercise, Exercise, OrderExercise, TypeExercise } from '../data/types'
+import type { ChoiceExercise, Exercise, OrderExercise, TypeExercise } from '../courses/types'
 import { checkJapanese, shuffle, surface } from '../lib/text'
 import { AudioButton, Explain, Ja } from './Ja'
 import { useT } from '../i18n/ui'

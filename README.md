@@ -4,7 +4,21 @@
 
 This is an independent study companion. It is not affiliated with 3A Corporation; all lesson content (characters, sentences, dialogues, exercises) is original.
 
-**Demo status:** Lesson 1 is complete; Lessons 2–25 show their grammar outline only.
+**Demo status:** Lessons 1–5 and the N5 kanji studio are complete; Lessons 6–25 show their grammar outline only.
+
+## Adding a language
+
+Each language is a *course pack* in `web/src/courses/` (see `types.ts` → `Course`). The Japanese pack is `courses/ja-n5/`: lessons, kana chart, kanji list and curriculum. To add, say, Korean, create `courses/ko-topik1/` with the same shape and register it in `courses/index.ts`; the shell, exercises, spaced repetition and dashboard are shared.
+
+## Audio
+
+Audio clips in `web/public/audio/` are pre-generated offline, so they play on every device:
+
+1. Start the VOICEVOX engine on port 50021.
+2. `cd web && npx rolldown scripts/collect-audio.ts --platform node --format esm -o scripts/.collect.mjs && node scripts/.collect.mjs > scripts/texts.json`
+3. `python scripts/gen-audio.py 2` (speaker 2 = 四国めたん; English uses the Windows voice)
+
+Texts without a clip fall back to the browser's own voice.
 
 ## Run locally
 
@@ -19,6 +33,8 @@ npm run dev
 Pushing to `main` builds the app and publishes it to GitHub Pages (see `.github/workflows/deploy.yml`). In the repository settings, set **Pages → Source** to **GitHub Actions**.
 
 ## Credits
+
+- Japanese voice: VOICEVOX:四国めたん (synthetic voice, https://voicevox.hiroshiba.jp/)
 
 - Stroke order data: [KanjiVG](https://kanjivg.tagaini.net/) by Ulrich Apel, CC BY-SA 3.0
 - Fonts: Shippori Mincho, Zen Kaku Gothic New, Hind Siliguri, IBM Plex Sans, Newsreader (SIL Open Font License)

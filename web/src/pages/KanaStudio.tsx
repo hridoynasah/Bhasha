@@ -1,7 +1,11 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion, useAnimationControls } from 'framer-motion'
 import { ArrowRight, Check, RotateCcw, X } from 'lucide-react'
-import { allKana, kanaRows, type Kana } from '../data/kana'
+import { course } from '../courses'
+import type { ScriptChar as Kana } from '../courses/types'
+
+const kanaRows = course.script.rows
+const allKana = course.script.all
 import { useStore } from '../state/store'
 import { useT } from '../i18n/ui'
 import { AudioButton, Explain } from '../components/Ja'
