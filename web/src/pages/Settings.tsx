@@ -36,7 +36,7 @@ export default function Settings() {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
-    a.download = 'kotoba-michi-progress.json'
+    a.download = 'bhashapoth-progress.json'
     a.click()
     URL.revokeObjectURL(a.href)
   }

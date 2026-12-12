@@ -47,11 +47,11 @@ function Brand() {
   return (
     <Link to="/" className="flex items-center gap-3 group">
       <span className="flex h-11 w-11 items-center justify-center rounded-[11px] bg-shu text-paper shadow-sheet transition-transform group-hover:-rotate-3">
-        <span lang="ja" className="font-display text-[1.6rem] font-bold leading-none">道</span>
+        <span lang="bn" className="font-bn text-[1.45rem] font-semibold leading-none">ভা</span>
       </span>
       <span className="leading-tight">
-        <span lang="ja" className="block whitespace-nowrap font-display text-[1.15rem] font-bold tracking-wide text-ink">ことばの道</span>
-        <span className="hidden sm:block text-[0.72rem] text-ink-3 lg:block">{t("appName")} · N5</span>
+        <span className="block whitespace-nowrap font-serif text-[1.2rem] font-semibold tracking-tight text-ink">{t("appName")}</span>
+        <span className="hidden sm:block text-[0.72rem] text-ink-3 lg:block">{t("course")}</span>
       </span>
     </Link>
   )

@@ -40,7 +40,8 @@ export interface State {
   notes: Record<string, string>
 }
 
-const KEY = 'kotoba-michi:v1'
+const KEY = 'bhashapoth:v1'
+const OLD_KEY = 'kotoba-michi:v1'
 
 const defaults: State = {
   version: 1,
@@ -60,7 +61,7 @@ const defaults: State = {
 
 function load(): { state: State; error: string | null } {
   try {
-    const raw = localStorage.getItem(KEY)
+    const raw = localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY)
     if (!raw) return { state: defaults, error: null }
     const parsed = JSON.parse(raw) as Partial<State>
     return { state: { ...defaults, ...parsed, settings: { ...defaults.settings, ...parsed.settings } }, error: null }
