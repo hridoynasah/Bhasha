@@ -176,7 +176,7 @@ function Choice({ ex, status, onSubmit }: { ex: ChoiceExercise; status: Status; 
                   ? 'border-shu bg-shu-soft text-ink'
                   : state === 'dim'
                     ? 'border-line opacity-55'
-                    : 'border-line bg-[#fffdf8] hover:border-ink-3'
+                    : 'border-line bg-card hover:border-ink-3'
             }`}
           >
             {o.ja ? <Ja m={o.ja} className={short ? '' : 'text-lg'} /> : o.text ? <Explain t={o.text} /> : null}
@@ -203,7 +203,7 @@ function Order({ ex, status, onSubmit }: { ex: OrderExercise; status: Status; on
   const check = () => onSubmit(chosen.map((k) => surface(pool[k].tok)).join('') === ex.tokens.map(surface).join(''))
   return (
     <div>
-      <div className="min-h-[4rem] rounded-xl border border-dashed border-line bg-[#fffdf8] px-3 py-2.5 flex flex-wrap gap-2 items-center" aria-label={t('tapWords')}>
+      <div className="min-h-[4rem] rounded-xl border border-dashed border-line bg-card px-3 py-2.5 flex flex-wrap gap-2 items-center" aria-label={t('tapWords')}>
         {chosen.length === 0 && <span className="text-sm text-ink-3 px-1">{t('tapWords')}</span>}
         <AnimatePresence>
           {chosen.map((k) => (
@@ -232,7 +232,7 @@ function Order({ ex, status, onSubmit }: { ex: OrderExercise; status: Status; on
               disabled={used || locked}
               whileTap={{ scale: 0.95 }}
               onClick={() => setChosen((c) => [...c, k])}
-              className={`rounded-lg border px-3 py-1.5 text-xl transition-opacity ${used ? 'opacity-0 pointer-events-none' : 'border-line bg-[#fffdf8] hover:border-ink-3'}`}
+              className={`rounded-lg border px-3 py-1.5 text-xl transition-opacity ${used ? 'opacity-0 pointer-events-none' : 'border-line bg-card hover:border-ink-3'}`}
             >
               <Ja m={p.tok} />
             </motion.button>

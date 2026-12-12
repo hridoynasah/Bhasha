@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { BookOpen, Languages, Layers, Menu, PenLine, RotateCcw, Route, Settings2, Sunrise, X } from 'lucide-react'
+import { BookOpen, Languages, Layers, Menu, Moon, PenLine, RotateCcw, Route, Settings2, Sun, Sunrise, X } from 'lucide-react'
 import { currentLesson } from '../courses'
 import { lessonSections } from '../lib/progress'
 import { Link } from './router'
@@ -42,6 +42,23 @@ export function LangSwitch({ compact = false }: { compact?: boolean }) {
         )
       })}
     </div>
+  )
+}
+
+export function ThemeToggle() {
+  const { state, setSetting } = useStore()
+  const { t } = useT()
+  const dark = typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+  const isDark = state.settings.theme === 'dark' || (state.settings.theme === 'system' && dark)
+  return (
+    <button
+      onClick={() => setSetting('theme', isDark ? 'light' : 'dark')}
+      className="btn btn-ghost !p-2.5"
+      aria-label={isDark ? t('themeLight') : t('themeDark')}
+      title={isDark ? t('themeLight') : t('themeDark')}
+    >
+      {isDark ? <Sun size={18} /> : <Moon size={18} />}
+    </button>
   )
 }
 
@@ -106,7 +123,7 @@ export function Shell({ route, children }: { route: string[]; children: ReactNod
         <Brand />
         <NavList route={route} />
         <div className="mt-auto space-y-3">
-          <LangSwitch />
+          <div className="flex items-center gap-2"><LangSwitch /><ThemeToggle /></div>
           <p className="text-[0.75rem] leading-relaxed text-ink-3">
             <span className="mr-1.5 rounded bg-kin-soft px-1.5 py-0.5 font-medium text-kin">{t('demo')}</span>
             {t('appTag')}
@@ -119,6 +136,7 @@ export function Shell({ route, children }: { route: string[]; children: ReactNod
         <Brand />
         <div className="flex items-center gap-2">
           <LangSwitch compact />
+          <ThemeToggle />
           <button onClick={() => setOpen(true)} className="btn btn-ghost !p-2.5" aria-label={t('menu')} aria-expanded={open}>
             <Menu size={18} />
           </button>

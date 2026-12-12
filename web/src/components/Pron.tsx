@@ -122,7 +122,7 @@ export function SyllablePlayer({ ja, romaji }: { ja: string; romaji: string }) {
               animate={on ? { y: -7, scale: 1.12 } : done ? { y: [0, -3, 0], scale: 1 } : { y: 0, scale: 1 }}
               transition={on ? { type: 'spring', stiffness: 600, damping: 14 } : { duration: 0.35, delay: done ? i * 0.03 : 0 }}
               className={`flex min-w-[3.2rem] flex-col items-center rounded-lg border-2 px-2 pb-1 pt-1.5 transition-colors ${
-                on ? 'border-ai bg-ai text-paper' : done ? 'border-matcha/50 bg-matcha-soft' : 'border-line-2 border-b-[3px] bg-[#fffdf8]'
+                on ? 'border-ai bg-ai text-paper' : done ? 'border-matcha/50 bg-matcha-soft' : 'border-line-2 border-b-[3px] bg-card'
               }`}
             >
               <span lang="bn" className={`text-base leading-tight ${on ? 'text-paper' : 'text-ink'}`}>{s.bn}</span>

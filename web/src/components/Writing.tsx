@@ -53,14 +53,14 @@ export function StrokeOrder({ ch, size = 220 }: { ch: string; size?: number }) {
         {strokes && (
           <svg key={run} viewBox="0 0 109 109" width={size} height={size} className="absolute inset-0" role="img" aria-label={`${t('strokeOrder')}: ${ch}`}>
             {strokes.map((d, i) => (
-              <path key={`g${i}`} d={d} fill="none" stroke="#e4dccb" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
+              <path key={`g${i}`} d={d} fill="none" stroke="var(--color-line)" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
             ))}
             {strokes.map((d, i) => (
               <motion.path
                 key={i}
                 d={d}
                 fill="none"
-                stroke="#23201b"
+                stroke="var(--color-ink)"
                 strokeWidth={3.4}
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -78,7 +78,7 @@ export function StrokeOrder({ ch, size = 220 }: { ch: string; size?: number }) {
                   x={+m[1] - 5}
                   y={+m[2] - 2}
                   fontSize={7}
-                  fill="#b23a2b"
+                  fill="var(--color-shu)"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: reduce ? 0 : i * (per + 0.15) }}
@@ -128,7 +128,7 @@ export function WritingCanvas({ ch, size = 260 }: { ch: string; size?: number })
     ctx.scale(dpr, dpr)
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
-    ctx.strokeStyle = '#23201b'
+    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-ink').trim() || '#23201b'
   }, [size])
 
   const pos = (e: React.PointerEvent) => {

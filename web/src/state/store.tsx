@@ -15,6 +15,7 @@ export interface Settings {
   showKanji: boolean
   showPron: boolean
   rate: number
+  theme: 'system' | 'light' | 'dark'
 }
 
 export interface ExerciseRecord {
@@ -45,7 +46,7 @@ const OLD_KEYS = ['bhashapoth:v1', 'kotoba-michi:v1']
 
 const defaults: State = {
   version: 1,
-  settings: { uiLang: 'en', explain: 'both', showEn: true, showBn: true, showRomaji: false, showFurigana: true, showKanji: true, showPron: true, rate: 0.9 },
+  settings: { uiLang: 'en', explain: 'both', showEn: true, showBn: true, showRomaji: false, showFurigana: true, showKanji: true, showPron: true, rate: 0.9, theme: 'system' },
   srs: {},
   bookmarks: [],
   difficult: [],

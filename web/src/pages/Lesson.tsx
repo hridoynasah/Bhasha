@@ -150,7 +150,7 @@ function Overview() {
 }
 
 /* ---------------- Vocabulary ---------------- */
-const catOrder: VocabItem['category'][] = ['pronoun', 'demonstrative', 'person', 'thing', 'verb', 'transport', 'time', 'number', 'suffix', 'occupation', 'place', 'question', 'answer', 'expression', 'country']
+const catOrder: VocabItem['category'][] = ['pronoun', 'demonstrative', 'person', 'thing', 'verb', 'adjective', 'adverb', 'transport', 'time', 'number', 'suffix', 'occupation', 'place', 'question', 'answer', 'expression', 'country']
 const catLabel: Record<VocabItem['category'], { en: string; bn: string; ja: string }> = {
   pronoun: { en: 'People & pronouns', bn: 'ব্যক্তি ও সর্বনাম', ja: '人・代名詞' },
   person: { en: 'People', bn: 'ব্যক্তি', ja: '人' },
@@ -167,6 +167,8 @@ const catLabel: Record<VocabItem['category'], { en: string; bn: string; ja: stri
   verb: { en: 'Verbs', bn: 'ক্রিয়া', ja: '動詞' },
   transport: { en: 'Getting around', bn: 'যাতায়াত', ja: '交通' },
   number: { en: 'Numbers', bn: 'সংখ্যা', ja: '数' },
+  adjective: { en: 'Adjectives', bn: 'বিশেষণ', ja: '形容詞' },
+  adverb: { en: 'How much & how often', bn: 'পরিমাণ ও কতবার', ja: '副詞' },
 }
 
 export function VocabRow({ w }: { w: VocabItem }) {
@@ -235,7 +237,7 @@ function VocabTab() {
           <span className="font-serif text-2xl tabular-nums">{introduced}</span>
           <span className="opacity-70"> / {L.vocab.length} · {t('wordsMet')}</span>
         </div>
-        <Link to="/vocab?mode=cards" className="btn bg-paper text-ink hover:bg-white">
+        <Link to="/vocab?mode=cards" className="btn bg-paper text-ink hover:bg-sheet">
           {t('mode_cards')} <ArrowRight size={16} />
         </Link>
       </div>

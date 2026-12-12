@@ -18,6 +18,7 @@
   --color-matcha-soft: #e3ead6;
   --color-kin: #a9822f;
   --color-kin-soft: #f2e8cf;
+  --color-card: #fffdf8;
 
   --font-display: "Shippori Mincho", "Newsreader", "Hind Siliguri", serif;
   --font-serif: "Newsreader", "Shippori Mincho", "Hind Siliguri", serif;
@@ -27,6 +28,30 @@
 
   --shadow-sheet: 0 1px 0 rgba(35, 32, 27, 0.04), 0 8px 24px -12px rgba(35, 32, 27, 0.18);
   --shadow-lift: 0 2px 0 rgba(35, 32, 27, 0.05), 0 18px 40px -18px rgba(35, 32, 27, 0.35);
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-paper: #191713;
+  --color-paper-2: #211e19;
+  --color-sheet: #25221c;
+  --color-card: #2b2720;
+  --color-ink: #efe8db;
+  --color-ink-2: #c9c0ae;
+  --color-ink-3: #948b7b;
+  --color-line: #3d3830;
+  --color-line-2: #322e27;
+  --color-shu: #e47a66;
+  --color-shu-deep: #f29a88;
+  --color-shu-soft: #42251f;
+  --color-ai: #93b4da;
+  --color-ai-soft: #1f2b3a;
+  --color-matcha: #a2c283;
+  --color-matcha-soft: #26321f;
+  --color-kin: #dcb662;
+  --color-kin-soft: #352b19;
+  --shadow-sheet: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 2px 0 rgba(0, 0, 0, 0.3), 0 18px 40px -18px rgba(0, 0, 0, 0.75);
 }
 
 @layer base {
@@ -95,7 +120,7 @@
   }
   /* genkō yōshi practice grid */
   .genko {
-    background-color: #fffdf8;
+    background-color: var(--color-card);
     background-image:
       linear-gradient(to right, transparent calc(50% - 0.5px), rgba(178, 58, 43, 0.22) calc(50% - 0.5px), rgba(178, 58, 43, 0.22) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
       linear-gradient(to bottom, transparent calc(50% - 0.5px), rgba(178, 58, 43, 0.22) calc(50% - 0.5px), rgba(178, 58, 43, 0.22) calc(50% + 0.5px), transparent calc(50% + 0.5px));
@@ -163,7 +188,7 @@
   .field {
     width: 100%;
     border: 1px solid var(--color-line);
-    background: #fffdf8;
+    background: var(--color-card);
     border-radius: 10px;
     padding: 0.7rem 0.9rem;
     font-size: 1.05rem;

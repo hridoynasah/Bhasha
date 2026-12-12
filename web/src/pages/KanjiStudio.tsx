@@ -47,7 +47,7 @@ export default function KanjiStudio() {
                   onClick={() => setSel(k)}
                   aria-pressed={active}
                   title={k.en}
-                  className={`relative flex aspect-square flex-col items-center justify-center rounded-lg border transition-colors ${active ? 'border-ink bg-ink text-paper' : 'border-line-2 bg-[#fffdf8] hover:border-ink-3'}`}
+                  className={`relative flex aspect-square flex-col items-center justify-center rounded-lg border transition-colors ${active ? 'border-ink bg-ink text-paper' : 'border-line-2 bg-card hover:border-ink-3'}`}
                 >
                   <span lang="ja" className="font-display text-2xl leading-none md:text-3xl">{k.ch}</span>
                   {isKnown && !active && <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-matcha" aria-hidden />}
@@ -76,7 +76,7 @@ export default function KanjiStudio() {
                 <div className="eyebrow mb-2">{t('example')}</div>
                 <ul className="space-y-2">
                   {sel.words.map((w) => (
-                    <li key={w.ja} className="flex items-center gap-3 rounded-lg border border-line-2 bg-[#fffdf8] px-3 py-2">
+                    <li key={w.ja} className="flex items-center gap-3 rounded-lg border border-line-2 bg-card px-3 py-2">
                       <AudioButton text={w.ja} size="sm" />
                       <div className="min-w-0">
                         <Ja m={w.ja} className="font-jp text-lg text-ink" />

@@ -58,9 +58,17 @@ export default function Settings() {
               </button>
             ))}
           </div>
+          <h2 className="eyebrow mt-7 mb-3">{t('theme')}</h2>
+          <div className="flex flex-wrap gap-2">
+            {(['system', 'light', 'dark'] as const).map((v) => (
+              <button key={v} className="chip" aria-pressed={state.settings.theme === v} onClick={() => setSetting('theme', v)}>
+                {t(v === 'system' ? 'themeSystem' : v === 'light' ? 'themeLight' : 'themeDark')}
+              </button>
+            ))}
+          </div>
           <h2 className="eyebrow mt-7 mb-2">{t('speechRate')}</h2>
           <div className="flex items-center gap-3">
-            <input type="range" min={0.5} max={1.2} step={0.1} value={state.settings.rate} onChange={(e) => setSetting('rate', +e.target.value)} className="flex-1 accent-[#b23a2b]" aria-label={t('speechRate')} />
+            <input type="range" min={0.5} max={1.2} step={0.1} value={state.settings.rate} onChange={(e) => setSetting('rate', +e.target.value)} className="flex-1 accent-shu" aria-label={t('speechRate')} />
             <span className="w-10 text-right tabular-nums text-ink-2">{num(state.settings.rate.toFixed(1))}×</span>
           </div>
         </section>

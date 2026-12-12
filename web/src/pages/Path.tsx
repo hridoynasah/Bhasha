@@ -74,7 +74,7 @@ export default function Path({ focus }: { focus?: number }) {
                         <div className="eyebrow mb-2">{t('grammarPoints')}</div>
                         <ul className="flex flex-wrap gap-2">
                           {l.grammar.map((g) => (
-                            <li key={g} lang="ja" className="rounded-md border border-line bg-[#fffdf8] px-2.5 py-1 text-[0.95rem] text-ink">
+                            <li key={g} lang="ja" className="rounded-md border border-line bg-card px-2.5 py-1 text-[0.95rem] text-ink">
                               {g}
                             </li>
                           ))}

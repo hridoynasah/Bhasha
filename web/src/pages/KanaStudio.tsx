@@ -64,7 +64,7 @@ export default function KanaStudio() {
                             whileTap={{ scale: 0.95 }}
                             onClick={() => setSel(c)}
                             aria-pressed={active}
-                            className={`relative flex h-16 w-full min-w-14 flex-col items-center justify-center rounded-lg border transition-colors ${active ? 'border-ink bg-ink text-paper' : 'border-line-2 bg-[#fffdf8] hover:border-ink-3'}`}
+                            className={`relative flex h-16 w-full min-w-14 flex-col items-center justify-center rounded-lg border transition-colors ${active ? 'border-ink bg-ink text-paper' : 'border-line-2 bg-card hover:border-ink-3'}`}
                           >
                             <span lang="ja" className="font-jp text-2xl leading-none">{ch}</span>
                             <span className={`mt-1 text-[0.68rem] ${active ? 'text-paper/70' : 'text-ink-3'}`}>{c.romaji}</span>
@@ -156,7 +156,7 @@ function KanaQuiz({ script }: { script: Script }) {
         {options.map((o) => {
           const st = !picked ? 'idle' : o.h === k.h ? 'right' : o.h === picked ? 'wrong' : 'dim'
           return (
-            <button key={o.h} disabled={!!picked} onClick={() => pick(o)} className={`rounded-xl border px-4 py-3 text-xl font-serif transition-colors ${st === 'right' ? 'border-matcha bg-matcha-soft' : st === 'wrong' ? 'border-shu bg-shu-soft' : st === 'dim' ? 'border-line opacity-50' : 'border-line bg-[#fffdf8] hover:border-ink-3'}`}>
+            <button key={o.h} disabled={!!picked} onClick={() => pick(o)} className={`rounded-xl border px-4 py-3 text-xl font-serif transition-colors ${st === 'right' ? 'border-matcha bg-matcha-soft' : st === 'wrong' ? 'border-shu bg-shu-soft' : st === 'dim' ? 'border-line opacity-50' : 'border-line bg-card hover:border-ink-3'}`}>
               {o.romaji}
             </button>
           )

@@ -16,7 +16,18 @@ import { Link } from './components/router'
 
 function Routes() {
   const { segs, query } = useRoute()
-  const { uiLang } = useSettings()
+  const { uiLang, theme } = useSettings()
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)')
+    const apply = () => {
+      const dark = theme === 'dark' || (theme === 'system' && mq.matches)
+      document.documentElement.classList.toggle('dark', dark)
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#191713' : '#F6F1E7')
+    }
+    apply()
+    mq.addEventListener('change', apply)
+    return () => mq.removeEventListener('change', apply)
+  }, [theme])
   useEffect(() => {
     document.documentElement.lang = uiLang
   }, [uiLang])

@@ -38,8 +38,8 @@ export function Hanamaru({ size = 140 }: { size?: number }) {
     reduce ? { initial: { pathLength: 1 }, animate: { pathLength: 1 } } : { initial: { pathLength: 0 }, animate: { pathLength: 1 }, transition: { delay, duration, ease: 'easeInOut' as const } }
   return (
     <svg width={size} height={size} viewBox="0 0 140 140" aria-hidden="true">
-      <motion.path d={spiral(70, 70, 2.3, 34)} fill="none" stroke="#b23a2b" strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" {...draw(0, 0.9)} />
-      <motion.path d={petals(70, 70, 46, 9, 14)} fill="none" stroke="#b23a2b" strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" {...draw(0.8, 1.1)} />
+      <motion.path d={spiral(70, 70, 2.3, 34)} fill="none" stroke="var(--color-shu)" strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" {...draw(0, 0.9)} />
+      <motion.path d={petals(70, 70, 46, 9, 14)} fill="none" stroke="var(--color-shu)" strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" {...draw(0.8, 1.1)} />
     </svg>
   )
 }

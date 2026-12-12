@@ -29,6 +29,8 @@ export type Category =
   | 'verb'
   | 'transport'
   | 'number'
+  | 'adjective'
+  | 'adverb'
 
 export interface VocabItem {
   id: string

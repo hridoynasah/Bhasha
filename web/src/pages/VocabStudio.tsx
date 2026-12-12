@@ -218,7 +218,7 @@ function Cards({ words, dir }: { words: VocabItem[]; dir: Dir }) {
                   </div>
                 )}
               </div>
-              <div className="backface-hidden sheet absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 [transform:rotateY(180deg)] bg-[#fffdf8]">
+              <div className="backface-hidden sheet absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 [transform:rotateY(180deg)] bg-card">
                 <span className="eyebrow absolute left-5 top-4">{short[to]}</span>
                 <Side w={w} lang={to} big />
                 <div className="text-center text-ink-3">
@@ -309,7 +309,7 @@ function Quiz({ words, dir }: { words: VocabItem[]; dir: Dir }) {
               whileTap={!picked ? { scale: 0.98 } : undefined}
               onClick={() => answer(o)}
               disabled={!!picked}
-              className={`rounded-xl border px-4 py-3.5 text-left transition-colors ${st === 'right' ? 'border-matcha bg-matcha-soft' : st === 'wrong' ? 'border-shu bg-shu-soft' : st === 'dim' ? 'border-line opacity-50' : 'border-line bg-[#fffdf8] hover:border-ink-3'}`}
+              className={`rounded-xl border px-4 py-3.5 text-left transition-colors ${st === 'right' ? 'border-matcha bg-matcha-soft' : st === 'wrong' ? 'border-shu bg-shu-soft' : st === 'dim' ? 'border-line opacity-50' : 'border-line bg-card hover:border-ink-3'}`}
             >
               <Side w={o} lang={dir[1]} />
             </motion.button>
@@ -422,7 +422,7 @@ function Match({ words, dir }: { words: VocabItem[]; dir: Dir }) {
   const complete = matched.length === set.length
 
   const cell = (active: boolean, isMatched: boolean, isWrong: boolean) =>
-    `w-full rounded-xl border px-4 py-3 text-left transition-colors ${isMatched ? 'border-matcha/40 bg-matcha-soft/60 opacity-50' : isWrong ? 'border-shu bg-shu-soft' : active ? 'border-ink bg-sheet shadow-sheet' : 'border-line bg-[#fffdf8] hover:border-ink-3'}`
+    `w-full rounded-xl border px-4 py-3 text-left transition-colors ${isMatched ? 'border-matcha/40 bg-matcha-soft/60 opacity-50' : isWrong ? 'border-shu bg-shu-soft' : active ? 'border-ink bg-sheet shadow-sheet' : 'border-line bg-card hover:border-ink-3'}`
 
   return (
     <div className="mx-auto max-w-3xl">

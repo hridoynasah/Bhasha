@@ -89,7 +89,7 @@ export default function Dashboard() {
                   return (
                     <li key={k}>
                       <Link to={`/lesson/${N}/${tabFor[k]}`} className="group block">
-                        <div className="relative h-14 overflow-hidden rounded-md border border-line bg-[#fffdf8]">
+                        <div className="relative h-14 overflow-hidden rounded-md border border-line bg-card">
                           <motion.div className={`absolute inset-x-0 bottom-0 ${f >= 1 ? 'bg-matcha' : 'bg-ink/80'}`} initial={{ height: 0 }} animate={{ height: `${f * 100}%` }} transition={{ duration: 0.9, delay: 0.2 }} />
                           {f >= 1 && <Check size={16} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-paper" />}
                         </div>
