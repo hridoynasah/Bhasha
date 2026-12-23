@@ -43,7 +43,7 @@ export function StrokeOrder({ ch, size = 220 }: { ch: string; size?: number }) {
   const per = 0.55
   return (
     <div>
-      <div className="genko relative rounded-xl border border-line" style={{ width: size, height: size }}>
+      <div className="genko relative rounded-2xl border-2 border-line" style={{ width: size, height: size }}>
         {!strokes && !error && <div className="absolute inset-0 animate-pulse rounded-xl bg-paper-2/60" aria-label="Loading" />}
         {error && (
           <div className="absolute inset-0 flex items-center justify-center">
@@ -138,7 +138,7 @@ export function WritingCanvas({ ch, size = 260 }: { ch: string; size?: number })
 
   return (
     <div>
-      <div className="genko relative overflow-hidden rounded-xl border border-line" style={{ width: size, height: size }}>
+      <div className="genko relative overflow-hidden rounded-2xl border-2 border-line" style={{ width: size, height: size }}>
         {guide && (
           <span lang="ja" aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center font-jp text-ink/[0.13] select-none" style={{ fontSize: size * 0.72, lineHeight: 1 }}>
             {ch}

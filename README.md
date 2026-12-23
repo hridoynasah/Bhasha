@@ -37,6 +37,6 @@ Pushing to `main` builds the app and publishes it to GitHub Pages (see `.github/
 - Japanese voice: VOICEVOX:四国めたん (synthetic voice, https://voicevox.hiroshiba.jp/)
 
 - Stroke order data: [KanjiVG](https://kanjivg.tagaini.net/) by Ulrich Apel, CC BY-SA 3.0
-- Fonts: Shippori Mincho, Zen Kaku Gothic New, Hind Siliguri, IBM Plex Sans, Newsreader (SIL Open Font License)
+- Fonts: Nunito, M PLUS Rounded 1c, Zen Kaku Gothic New, Baloo Da 2, Hind Siliguri (SIL Open Font License)
 
 Progress is stored only in the browser (localStorage). Nothing is sent to a server.

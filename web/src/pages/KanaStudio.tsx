@@ -26,18 +26,18 @@ export default function KanaStudio() {
     <div className="mx-auto max-w-6xl px-5 py-8 md:px-10 md:py-12">
       <PageHeader eyebrow={t('chart')} title={t('nav_kana')} titleJa={script === 'h' ? 'ひらがな' : 'カタカナ'}>
         <div className="flex flex-wrap gap-2">
-          <div className="flex rounded-full border border-line bg-sheet p-1">
+          <div className="flex seg p-1">
             {(['h', 'k'] as Script[]).map((s) => (
-              <button key={s} aria-pressed={script === s} onClick={() => setScript(s)} className={`relative rounded-full px-4 py-1.5 text-sm ${script === s ? 'text-paper' : 'text-ink-2'}`}>
-                {script === s && <motion.span layoutId="script" className="absolute inset-0 rounded-full bg-ink" />}
+              <button key={s} aria-pressed={script === s} onClick={() => setScript(s)} className={`relative rounded-full px-4 py-1.5 text-sm ${script === s ? 'text-ai' : 'text-ink-2'}`}>
+                {script === s && <motion.span layoutId="script" className="absolute inset-0 seg-on" />}
                 <span className="relative">{s === 'h' ? t('hiragana') : t('katakana')}</span>
               </button>
             ))}
           </div>
-          <div className="flex rounded-full border border-line bg-sheet p-1">
+          <div className="flex seg p-1">
             {(['chart', 'quiz'] as const).map((v) => (
-              <button key={v} aria-pressed={view === v} onClick={() => setView(v)} className={`relative rounded-full px-4 py-1.5 text-sm ${view === v ? 'text-paper' : 'text-ink-2'}`}>
-                {view === v && <motion.span layoutId="kview" className="absolute inset-0 rounded-full bg-shu" />}
+              <button key={v} aria-pressed={view === v} onClick={() => setView(v)} className={`relative rounded-full px-4 py-1.5 text-sm ${view === v ? 'text-ai' : 'text-ink-2'}`}>
+                {view === v && <motion.span layoutId="kview" className="absolute inset-0 seg-on" />}
                 <span className="relative">{v === 'chart' ? t('chart') : t('quiz')}</span>
               </button>
             ))}
@@ -64,10 +64,10 @@ export default function KanaStudio() {
                             whileTap={{ scale: 0.95 }}
                             onClick={() => setSel(c)}
                             aria-pressed={active}
-                            className={`relative flex h-16 w-full min-w-14 flex-col items-center justify-center rounded-lg border transition-colors ${active ? 'border-ink bg-ink text-paper' : 'border-line-2 bg-card hover:border-ink-3'}`}
+                            className={`relative flex h-16 w-full min-w-14 flex-col items-center justify-center rounded-2xl border-2 transition-colors ${active ? 'border-sky bg-ai-soft text-ai' : 'border-line-2 bg-card'}`}
                           >
                             <span lang="ja" className="font-jp text-2xl leading-none">{ch}</span>
-                            <span className={`mt-1 text-[0.68rem] ${active ? 'text-paper/70' : 'text-ink-3'}`}>{c.romaji}</span>
+                            <span className={`mt-1 text-[0.68rem] ${active ? 'text-ai' : 'text-ink-3'}`}>{c.romaji}</span>
                             {known && !active && <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-matcha" aria-hidden />}
                           </motion.button>
                         </td>
@@ -149,14 +149,14 @@ function KanaQuiz({ script }: { script: Script }) {
         <span>{t('whichSound')}</span>
         <span>{num(i + 1)} / {num(qs.length)}</span>
       </div>
-      <div className="genko mx-auto my-6 flex h-44 w-44 items-center justify-center rounded-xl border border-line">
+      <div className="genko mx-auto my-6 flex h-44 w-44 items-center justify-center rounded-2xl border-2 border-line">
         <span lang="ja" className="font-jp text-8xl text-ink">{script === 'h' ? k.h : k.k}</span>
       </div>
       <div className="grid grid-cols-2 gap-2.5">
         {options.map((o) => {
           const st = !picked ? 'idle' : o.h === k.h ? 'right' : o.h === picked ? 'wrong' : 'dim'
           return (
-            <button key={o.h} disabled={!!picked} onClick={() => pick(o)} className={`rounded-xl border px-4 py-3 text-xl font-serif transition-colors ${st === 'right' ? 'border-matcha bg-matcha-soft' : st === 'wrong' ? 'border-shu bg-shu-soft' : st === 'dim' ? 'border-line opacity-50' : 'border-line bg-card hover:border-ink-3'}`}>
+            <button key={o.h} disabled={!!picked} onClick={() => pick(o)} className={`opt px-4 py-3 text-xl font-serif ${st === 'right' ? 'border-matcha bg-matcha-soft' : st === 'wrong' ? 'border-shu bg-shu-soft' : st === 'dim' ? 'border-line opacity-50' : 'border-line bg-card'}`}>
               {o.romaji}
             </button>
           )

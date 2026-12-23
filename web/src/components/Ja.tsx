@@ -67,11 +67,11 @@ export function AudioButton({ text, size = 'md', label }: { text: string; size?:
         setPlaying(true)
         speak(text, rate, () => setPlaying(false))
       }}
-      className={`relative inline-flex ${dims} shrink-0 items-center justify-center rounded-full border border-line bg-sheet text-ink-2 transition-colors hover:border-shu hover:text-shu disabled:opacity-40`}
+      className={`relative inline-flex ${dims} shrink-0 items-center justify-center rounded-full border-2 border-line bg-ai-soft text-ai transition-colors hover:border-sky disabled:opacity-40`}
     >
       {playing && (
         <motion.span
-          className="absolute inset-0 rounded-full border border-shu"
+          className="absolute inset-0 rounded-full border-2 border-sky"
           initial={{ scale: 1, opacity: 0.7 }}
           animate={{ scale: 1.5, opacity: 0 }}
           transition={{ duration: 1, repeat: Infinity }}

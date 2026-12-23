@@ -8,6 +8,7 @@ import { useT } from '../i18n/ui'
 import { Ja } from '../components/Ja'
 import { Link } from '../components/router'
 import { PageHeader } from '../components/Shell'
+import { Daru, tone, type Tone } from '../components/Fun'
 import { speak } from '../lib/speech'
 import { shuffle } from '../lib/text'
 
@@ -16,10 +17,10 @@ import { shuffle } from '../lib/text'
 type GameId = 'speed' | 'memory' | 'listen'
 const T = (en: string, bn: string): Tri => ({ en, bn })
 
-const games: { id: GameId; icon: typeof Zap; title: Tri; blurb: Tri }[] = [
-  { id: 'speed', icon: Zap, title: T('Speed round', 'স্পিড রাউন্ড'), blurb: T('60 seconds. Pick the meaning. Streaks multiply your points.', '৬০ সেকেন্ড। অর্থ বাছুন। টানা সঠিক হলে পয়েন্ট গুণ হয়।') },
-  { id: 'memory', icon: Brain, title: T('Memory pairs', 'মেমরি জোড়া'), blurb: T('Flip cards and match each word with its meaning in as few moves as you can.', 'কার্ড উল্টে শব্দ আর অর্থ মেলান — যত কম চালে পারেন।') },
-  { id: 'listen', icon: Ear, title: T('Listen & catch', 'শুনে ধরুন'), blurb: T('Hear a word, then tap it. Ten rounds, three lives.', 'শব্দ শুনুন, তারপর সেটি বাছুন। দশ রাউন্ড, তিনটি জীবন।') },
+const games: { id: GameId; look: Tone; icon: typeof Zap; title: Tri; blurb: Tri }[] = [
+  { id: 'speed', look: 'orange', icon: Zap, title: T('Speed round', 'স্পিড রাউন্ড'), blurb: T('60 seconds. Pick the meaning. Streaks multiply your points.', '৬০ সেকেন্ড। অর্থ বাছুন। টানা সঠিক হলে পয়েন্ট গুণ হয়।') },
+  { id: 'memory', look: 'purple', icon: Brain, title: T('Memory pairs', 'মেমরি জোড়া'), blurb: T('Flip cards and match each word with its meaning in as few moves as you can.', 'কার্ড উল্টে শব্দ আর অর্থ মেলান — যত কম চালে পারেন।') },
+  { id: 'listen', look: 'pink', icon: Ear, title: T('Listen & catch', 'শুনে ধরুন'), blurb: T('Hear a word, then tap it. Ten rounds, three lives.', 'শব্দ শুনুন, তারপর সেটি বাছুন। দশ রাউন্ড, তিনটি জীবন।') },
 ]
 
 const STORE = 'bhasha:games'
@@ -72,9 +73,9 @@ export default function Games({ game }: { game?: string }) {
 
       {!g ? (
         <div className="grid gap-5 md:grid-cols-3">
-          {games.map(({ id, icon: Icon, title, blurb }) => (
-            <Link key={id} to={`/games/${id}`} className="sheet group flex flex-col gap-3 p-6 transition-shadow hover:shadow-lift">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-shu-soft text-shu"><Icon size={22} /></span>
+          {games.map(({ id, look, icon: Icon, title, blurb }) => (
+            <Link key={id} to={`/games/${id}`} className="opt group flex flex-col gap-3 bg-sheet p-6">
+              <span className="banner flex h-14 w-14 items-center justify-center" style={tone(look)}><Icon size={28} strokeWidth={2.5} /></span>
               <h2 className="font-serif text-2xl text-ink">{pick(title)}</h2>
               <p className="flex-1 text-[0.95rem] text-ink-2">{pick(blurb)}</p>
               <p className="flex items-center gap-1.5 text-sm text-ink-3">
@@ -98,19 +99,19 @@ function Result({ title, score, unit, isBest, onAgain }: { title: Tri; score: nu
   const { pick, num } = useT()
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="sheet flex flex-col items-center gap-3 p-10 text-center">
-      <Trophy size={36} className="text-kin" />
+      <Daru size={130} />
       <p className="eyebrow">{pick(title)}</p>
       <p className="font-serif text-6xl text-ink tabular-nums">{num(score)}{unit && <span className="ml-2 text-2xl text-ink-3">{pick(unit)}</span>}</p>
-      {isBest && <p className="rounded-full bg-kin-soft px-3 py-1 text-sm font-medium text-kin">{pick(T('New best!', 'নতুন রেকর্ড!'))}</p>}
+      {isBest && <p className="rounded-full bg-kin-soft px-3 py-1 text-sm font-bold text-kin">{pick(T('New best!', 'নতুন রেকর্ড!'))}</p>}
       <button className="btn btn-primary mt-3" onClick={onAgain}><RotateCcw size={16} /> {pick(T('Play again', 'আবার খেলুন'))}</button>
     </motion.div>
   )
 }
 
 function Choice({ label, state, onClick, jp = false }: { label: string; state: 'idle' | 'right' | 'wrong' | 'dim'; onClick: () => void; jp?: boolean }) {
-  const tone = state === 'right' ? 'border-matcha bg-matcha-soft' : state === 'wrong' ? 'border-shu bg-shu-soft' : state === 'dim' ? 'border-line opacity-50' : 'border-line bg-card hover:border-ink-3'
+  const tone = state === 'right' ? 'border-matcha bg-matcha-soft' : state === 'wrong' ? 'border-shu bg-shu-soft' : state === 'dim' ? 'border-line opacity-50' : 'border-line bg-card'
   return (
-    <button disabled={state !== 'idle'} onClick={onClick} className={`rounded-xl border px-4 py-3.5 text-left transition-colors ${tone}`}>
+    <button disabled={state !== 'idle'} onClick={onClick} className={`opt px-4 py-3.5 text-left ${tone}`}>
       {jp ? <Ja m={label} className="text-2xl" /> : <span className="text-[1.02rem]">{label}</span>}
     </button>
   )
@@ -150,7 +151,7 @@ function Speed({ pool }: { pool: VocabItem[] }) {
 
   if (phase === 'ready') return (
     <div className="sheet flex flex-col items-center gap-4 p-10 text-center">
-      <Zap size={36} className="text-shu" />
+      <Daru size={130} />
       <p className="max-w-md text-ink-2">{pick(games[0].blurb)}</p>
       <button className="btn btn-shu" onClick={start}>{pick(T('Start', 'শুরু'))}</button>
     </div>
@@ -164,7 +165,7 @@ function Speed({ pool }: { pool: VocabItem[] }) {
         <span className="flex items-center gap-1.5 text-shu"><Flame size={17} /> ×{num(mult)}</span>
         <span className="font-serif text-2xl text-ink tabular-nums">{num(score)}</span>
       </div>
-      <div className="mb-1 h-1.5 overflow-hidden rounded-full bg-paper-2"><div className="h-full bg-shu transition-[width] duration-1000 ease-linear" style={{ width: `${(left / 60) * 100}%` }} /></div>
+      <div className="mb-1 h-4 overflow-hidden rounded-full bg-line"><div className="fill h-full [--c:#ffa53d] transition-[width] duration-1000 ease-linear" style={{ width: `${(left / 60) * 100}%` }} /></div>
       <AnimatePresence mode="wait">
         <motion.div key={q.id + score} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.15 }}>
           <div className="my-8 text-center"><Ja m={q.ja} className="font-jp text-5xl leading-[1.6] text-ink" /></div>
@@ -227,7 +228,7 @@ function Memory({ pool }: { pool: VocabItem[] }) {
           const w = byId[c.id]
           return (
             <motion.button key={c.key} onClick={() => flip(c)} whileTap={{ scale: 0.96 }}
-              className={`flex aspect-[4/3] items-center justify-center rounded-xl border p-2 text-center transition-colors ${matched.has(c.id) ? 'border-matcha bg-matcha-soft' : up ? 'border-ink-3 bg-card' : 'border-line bg-paper-2 hover:border-ink-3'}`}>
+              className={`flex aspect-[4/3] items-center justify-center opt p-2 text-center ${matched.has(c.id) ? 'border-matcha bg-matcha-soft' : up ? 'border-ink-3 bg-card' : 'border-line bg-paper-2'}`}>
               {!up ? <span className="font-jp text-2xl text-ink-3">？</span> : c.side === 'ja' ? <Ja m={w.ja} className="text-xl" /> : <span className="text-[0.95rem] leading-snug">{meaning(w)}</span>}
             </motion.button>
           )
@@ -273,7 +274,7 @@ function Listen({ pool }: { pool: VocabItem[] }) {
         <span className="font-serif text-2xl text-ink tabular-nums">{num(score)}</span>
       </div>
       <div className="my-8 flex justify-center">
-        <button onClick={() => speak(q.ja, rate)} className="flex h-24 w-24 items-center justify-center rounded-full bg-ai text-paper shadow-lift" aria-label={pick(T('Play again', 'আবার শুনুন'))}>
+        <button onClick={() => speak(q.ja, rate)} className="flex h-24 w-24 items-center justify-center banner !rounded-full transition-[translate,box-shadow] active:translate-y-1 active:!shadow-none" style={tone('sky')} aria-label={pick(T('Play again', 'আবার শুনুন'))}>
           <Volume2 size={38} />
         </button>
       </div>

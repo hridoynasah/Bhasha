@@ -22,6 +22,8 @@ const dict = {
   nav_review: { en: 'Revision centre', bn: 'রিভিশন কেন্দ্র', ja: '復習センター' },
   nav_kana: { en: 'Kana studio', bn: 'কানা স্টুডিও', ja: 'かなスタジオ' },
   nav_settings: { en: 'Settings', bn: 'সেটিংস', ja: '設定' },
+  short_path: { en: 'Path', bn: 'পথ', ja: '道のり' },
+  short_review: { en: 'Revision', bn: 'রিভিশন', ja: '復習' },
   menu: { en: 'Menu', bn: 'মেনু', ja: 'メニュー' },
   close: { en: 'Close', bn: 'বন্ধ করুন', ja: '閉じる' },
   interface: { en: 'Interface', bn: 'ইন্টারফেস', ja: '表示言語' },

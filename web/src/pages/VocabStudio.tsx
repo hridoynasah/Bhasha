@@ -61,17 +61,17 @@ export default function VocabStudio({ query }: { query: URLSearchParams }) {
       <PageHeader eyebrow={`${t("lessons")} ${num(1)}–${num(allVocab[allVocab.length - 1].lesson)} · ${num(allVocab.length)}`} title={t('nav_vocab')} titleJa="語彙" />
 
       <div className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <div role="tablist" className="flex gap-1 rounded-full border border-line bg-sheet p-1">
+        <div role="tablist" className="flex flex-wrap gap-1 seg p-1">
           {modes.map((m) => (
-            <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={`relative rounded-full px-3.5 py-1.5 text-sm transition-colors ${mode === m ? 'text-paper' : 'text-ink-2 hover:text-ink'}`}>
-              {mode === m && <motion.span layoutId="vmode" className="absolute inset-0 rounded-full bg-ink" transition={{ type: 'spring', stiffness: 500, damping: 40 }} />}
+            <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={`relative shrink-0 rounded-full px-3.5 py-1.5 text-sm transition-colors ${mode === m ? 'text-ai' : 'text-ink-2 hover:text-ink'}`}>
+              {mode === m && <motion.span layoutId="vmode" className="absolute inset-0 seg-on" transition={{ type: 'spring', stiffness: 500, damping: 40 }} />}
               <span className="relative">{t(`mode_${m}` as UIKey)}</span>
             </button>
           ))}
         </div>
         <label className="flex items-center gap-2 text-sm text-ink-3">
           {t('deck')}
-          <select value={deck} onChange={(e) => setDeck(e.target.value as Deck)} className="rounded-lg border border-line bg-sheet px-2.5 py-1.5 text-ink">
+          <select value={deck} onChange={(e) => setDeck(e.target.value as Deck)} className="rounded-2xl border-2 border-line bg-sheet px-2.5 py-1.5 text-ink">
             <option value="all">{t('deckAll')}</option>
             <option value="bookmarks">{t('deckBookmarks')} ({state.bookmarks.length})</option>
             <option value="difficult">{t('deckDifficult')} ({state.difficult.length})</option>
@@ -207,7 +207,7 @@ function Cards({ words, dir }: { words: VocabItem[]; dir: Dir }) {
               animate={{ rotateY: flip ? 180 : 0 }}
               transition={{ type: 'spring', stiffness: 220, damping: 26 }}
             >
-              <div className="backface-hidden sheet absolute inset-0 flex flex-col items-center justify-center gap-3 p-6">
+              <div className="backface-hidden sheet !border-b-[7px] absolute inset-0 flex flex-col items-center justify-center gap-3 p-6">
                 <span className="eyebrow absolute left-5 top-4">{short[from]}</span>
                 <Side w={w} lang={from} big />
                 {from === 'ja' && (rev.reading || rev.romaji) && (
@@ -218,7 +218,7 @@ function Cards({ words, dir }: { words: VocabItem[]; dir: Dir }) {
                   </div>
                 )}
               </div>
-              <div className="backface-hidden sheet absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 [transform:rotateY(180deg)] bg-card">
+              <div className="backface-hidden sheet !border-b-[7px] absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 [transform:rotateY(180deg)] bg-card">
                 <span className="eyebrow absolute left-5 top-4">{short[to]}</span>
                 <Side w={w} lang={to} big />
                 <div className="text-center text-ink-3">
@@ -309,7 +309,7 @@ function Quiz({ words, dir }: { words: VocabItem[]; dir: Dir }) {
               whileTap={!picked ? { scale: 0.98 } : undefined}
               onClick={() => answer(o)}
               disabled={!!picked}
-              className={`rounded-xl border px-4 py-3.5 text-left transition-colors ${st === 'right' ? 'border-matcha bg-matcha-soft' : st === 'wrong' ? 'border-shu bg-shu-soft' : st === 'dim' ? 'border-line opacity-50' : 'border-line bg-card hover:border-ink-3'}`}
+              className={`opt px-4 py-3.5 text-left ${st === 'right' ? 'border-matcha bg-matcha-soft' : st === 'wrong' ? 'border-shu bg-shu-soft' : st === 'dim' ? 'border-line opacity-50' : 'border-line bg-card'}`}
             >
               <Side w={o} lang={dir[1]} />
             </motion.button>
@@ -318,7 +318,7 @@ function Quiz({ words, dir }: { words: VocabItem[]; dir: Dir }) {
       </div>
       {picked && (
         <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-6 flex items-center justify-between gap-3">
-          <span className={`flex items-center gap-1.5 font-medium ${picked === w.id ? 'text-matcha' : 'text-shu'}`}>{picked === w.id ? <Check size={17} /> : <X size={17} />} {picked === w.id ? t('correct') : t('incorrect')}</span>
+          <span className={`flex items-center gap-1.5 font-bold ${picked === w.id ? 'text-matcha' : 'text-shu'}`}>{picked === w.id ? <Check size={17} /> : <X size={17} />} {picked === w.id ? t('correct') : t('incorrect')}</span>
           <button className="btn btn-primary" autoFocus onClick={() => { setPicked(null); setI(i + 1) }}>{t('continue')} <ArrowRight size={15} /></button>
         </motion.div>
       )}
@@ -378,8 +378,8 @@ function Typing({ words, dir }: { words: VocabItem[]; dir: Dir }) {
       />
       <div className="mt-1.5 text-xs text-ink-3">{hint}</div>
       {res !== null && (
-        <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={`mt-4 rounded-xl border px-4 py-3 ${res ? 'border-matcha/40 bg-matcha-soft' : 'border-shu/30 bg-shu-soft'}`}>
-          <div className={`flex items-center gap-1.5 font-medium ${res ? 'text-matcha' : 'text-shu-deep'}`}>{res ? <Check size={17} /> : <X size={17} />} {res ? t('correct') : t('incorrect')}</div>
+        <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={`mt-4 rounded-2xl border-2 px-4 py-3 ${res ? 'border-matcha/40 bg-matcha-soft' : 'border-shu/30 bg-shu-soft'}`}>
+          <div className={`flex items-center gap-1.5 font-bold ${res ? 'text-matcha' : 'text-shu-deep'}`}>{res ? <Check size={17} /> : <X size={17} />} {res ? t('correct') : t('incorrect')}</div>
           <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <Ja m={w.ja} className="text-lg" forceFurigana />
             <span className="font-serif italic text-ink-3 text-sm">{w.romaji}</span>
@@ -422,7 +422,7 @@ function Match({ words, dir }: { words: VocabItem[]; dir: Dir }) {
   const complete = matched.length === set.length
 
   const cell = (active: boolean, isMatched: boolean, isWrong: boolean) =>
-    `w-full rounded-xl border px-4 py-3 text-left transition-colors ${isMatched ? 'border-matcha/40 bg-matcha-soft/60 opacity-50' : isWrong ? 'border-shu bg-shu-soft' : active ? 'border-ink bg-sheet shadow-sheet' : 'border-line bg-card hover:border-ink-3'}`
+    `w-full opt px-4 py-3 text-left ${isMatched ? 'border-matcha/40 bg-matcha-soft/60 opacity-50' : isWrong ? 'border-shu bg-shu-soft' : active ? 'border-ink bg-sheet shadow-sheet' : 'border-line bg-card'}`
 
   return (
     <div className="mx-auto max-w-3xl">

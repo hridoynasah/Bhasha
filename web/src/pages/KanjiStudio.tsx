@@ -23,10 +23,10 @@ export default function KanjiStudio() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-8 md:px-10 md:py-12">
       <PageHeader eyebrow={`JLPT N5 · ${num(all.length)} · ${t('kanjiKnown')} ${num(known)}`} title={t('nav_kanji')} titleJa="漢字">
-        <div className="flex rounded-full border border-line bg-sheet p-1">
+        <div className="flex seg p-1">
           {(['list', 'quiz'] as const).map((v) => (
-            <button key={v} aria-pressed={view === v} onClick={() => setView(v)} className={`relative rounded-full px-4 py-1.5 text-sm ${view === v ? 'text-paper' : 'text-ink-2'}`}>
-              {view === v && <motion.span layoutId="kjview" className="absolute inset-0 rounded-full bg-shu" />}
+            <button key={v} aria-pressed={view === v} onClick={() => setView(v)} className={`relative rounded-full px-4 py-1.5 text-sm ${view === v ? 'text-ai' : 'text-ink-2'}`}>
+              {view === v && <motion.span layoutId="kjview" className="absolute inset-0 seg-on" />}
               <span className="relative">{v === 'list' ? t('chart') : t('quiz')}</span>
             </button>
           ))}
@@ -47,7 +47,7 @@ export default function KanjiStudio() {
                   onClick={() => setSel(k)}
                   aria-pressed={active}
                   title={k.en}
-                  className={`relative flex aspect-square flex-col items-center justify-center rounded-lg border transition-colors ${active ? 'border-ink bg-ink text-paper' : 'border-line-2 bg-card hover:border-ink-3'}`}
+                  className={`relative flex aspect-square flex-col items-center justify-center rounded-2xl border-2 transition-colors ${active ? 'border-sky bg-ai-soft text-ai' : 'border-line-2 bg-card'}`}
                 >
                   <span lang="ja" className="font-display text-2xl leading-none md:text-3xl">{k.ch}</span>
                   {isKnown && !active && <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-matcha" aria-hidden />}
@@ -76,7 +76,7 @@ export default function KanjiStudio() {
                 <div className="eyebrow mb-2">{t('example')}</div>
                 <ul className="space-y-2">
                   {sel.words.map((w) => (
-                    <li key={w.ja} className="flex items-center gap-3 rounded-lg border border-line-2 bg-card px-3 py-2">
+                    <li key={w.ja} className="flex items-center gap-3 rounded-2xl border-2 border-line-2 bg-card px-3 py-2">
                       <AudioButton text={w.ja} size="sm" />
                       <div className="min-w-0">
                         <Ja m={w.ja} className="font-jp text-lg text-ink" />
@@ -156,7 +156,7 @@ function KanjiQuiz() {
               whileTap={{ scale: 0.97 }}
               animate={wrong ? { x: [0, -6, 6, -4, 4, 0] } : {}}
               onClick={() => choose(o)}
-              className={`flex items-center justify-between rounded-xl border px-4 py-3 text-left transition-colors ${right ? 'border-matcha bg-matcha-soft' : wrong ? 'border-shu bg-shu-soft' : 'border-line bg-sheet hover:border-ink-3'}`}
+              className={`flex items-center justify-between opt px-4 py-3 text-left ${right ? 'border-matcha bg-matcha-soft' : wrong ? 'border-shu bg-shu-soft' : 'border-line bg-sheet'}`}
             >
               <span>{pick({ en: o.en, bn: o.bn })}</span>
               {right && <Check size={18} className="text-matcha" />}

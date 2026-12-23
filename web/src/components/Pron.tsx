@@ -15,11 +15,11 @@ export function PronLine({ romaji, size = 'sm' }: { romaji: string; size?: 'sm' 
   return (
     <div className={`mt-0.5 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 ${txt}`} aria-label={t('pron')}>
       <span className="inline-flex items-baseline gap-1.5" title={t('sayEn')}>
-        <span className="rounded bg-ai-soft px-1 text-[0.62rem] font-semibold tracking-wide text-ai">EN</span>
+        <span className="rounded bg-ai-soft px-1 text-[0.62rem] font-extrabold tracking-wide text-ai">EN</span>
         <span lang="en" className="font-serif italic text-ai">{pronEn(romaji)}</span>
       </span>
       <span className="inline-flex items-baseline gap-1.5" title={t('sayBn')}>
-        <span lang="bn" className="rounded bg-kin-soft px-1 text-[0.62rem] font-semibold text-kin">বাং</span>
+        <span lang="bn" className="rounded bg-kin-soft px-1 text-[0.62rem] font-extrabold text-kin">বাং</span>
         <span lang="bn" className="text-kin">{pronBn(romaji)}</span>
       </span>
     </div>
@@ -87,7 +87,7 @@ export function SyllablePlayer({ ja, romaji }: { ja: string; romaji: string }) {
 
   if (!syl.length) return null
   return (
-    <div className="rounded-xl border border-line bg-sheet p-3.5">
+    <div className="rounded-2xl border-2 border-line bg-sheet p-3.5">
       <div className="mb-3 flex items-center justify-between gap-2">
         <span className="eyebrow">{t('listenSyl')}</span>
         <div className="flex items-center gap-1.5">
@@ -95,7 +95,7 @@ export function SyllablePlayer({ ja, romaji }: { ja: string; romaji: string }) {
             type="button"
             whileTap={{ scale: 0.88 }}
             onClick={() => play(rate)}
-            className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl bg-ai text-paper shadow-[0_3px_0_#1f3149] active:translate-y-[2px] active:shadow-[0_1px_0_#1f3149] disabled:opacity-40"
+            className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl bg-sky text-sky-k shadow-[0_3px_0_var(--color-sky-e)] active:translate-y-[2px] active:shadow-[0_1px_0_var(--color-sky-e)] disabled:opacity-40"
             aria-label={t('play')}
             title={voice === 'none' ? t('noVoice') : t('play')}
           >
@@ -105,7 +105,7 @@ export function SyllablePlayer({ ja, romaji }: { ja: string; romaji: string }) {
             type="button"
             whileTap={{ scale: 0.88 }}
             onClick={() => play(Math.max(0.45, rate * 0.55))}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-ai/30 bg-ai-soft text-ai shadow-[0_3px_0_#b9c6d6] active:translate-y-[2px] active:shadow-[0_1px_0_#b9c6d6] disabled:opacity-40"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-2xl border-2 border-ai/30 bg-ai-soft text-ai shadow-[0_3px_0_var(--color-sky)] active:translate-y-[2px] active:shadow-[0_1px_0_var(--color-sky)] disabled:opacity-40"
             aria-label={t('slow')}
             title={t('slow')}
           >

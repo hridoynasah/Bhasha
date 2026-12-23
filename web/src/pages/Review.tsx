@@ -9,12 +9,13 @@ import { PageHeader } from '../components/Shell'
 import { Link } from '../components/router'
 import { addDays, isMastered, today, type Rating } from '../lib/srs'
 import { Hanamaru } from '../components/Hanamaru'
+import { Daru, tone, type Tone } from '../components/Fun'
 
-const ratings: { r: Rating; cls: string }[] = [
-  { r: 'forgot', cls: 'border-shu/40 text-shu-deep hover:bg-shu-soft' },
-  { r: 'hard', cls: 'border-kin/40 text-kin hover:bg-kin-soft' },
-  { r: 'medium', cls: 'border-ai/30 text-ai hover:bg-ai-soft' },
-  { r: 'easy', cls: 'border-matcha/40 text-matcha hover:bg-matcha-soft' },
+const ratings: { r: Rating; look: Tone }[] = [
+  { r: 'forgot', look: 'pink' },
+  { r: 'hard', look: 'orange' },
+  { r: 'medium', look: 'sky' },
+  { r: 'easy', look: 'green' },
 ]
 
 export default function Review() {
@@ -85,10 +86,10 @@ export default function Review() {
                     <button className="btn btn-primary w-full !py-3" onClick={() => setShown(true)} autoFocus>{t('showAnswer')}</button>
                   ) : (
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                      {ratings.map(({ r, cls }) => (
-                        <button key={r} onClick={() => rate(r)} className={`btn flex-col !gap-0 !rounded-xl border bg-sheet !py-2.5 ${cls}`}>
+                      {ratings.map(({ r, look }) => (
+                        <button key={r} onClick={() => rate(r)} className="btn btn-solid flex-col !gap-0" style={tone(look)}>
                           <span>{t(r)}</span>
-                          <span className="text-[0.7rem] opacity-70">{intervalLabel(r)}</span>
+                          <span className="text-[0.78rem]">{intervalLabel(r)}</span>
                         </button>
                       ))}
                     </div>
@@ -97,7 +98,7 @@ export default function Review() {
               </motion.div>
             ) : (
               <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="sheet flex flex-col items-center p-10 text-center">
-                {reviewedNow > 0 && <Hanamaru size={110} />}
+                {reviewedNow > 0 ? <Hanamaru size={110} /> : <Daru size={140} />}
                 <p className="mt-3 font-serif text-2xl text-ink">{reviewedNow > 0 ? t('sessionDone') : t('nothingDue')}</p>
                 {notIntro.length > 0 && (
                   <div className="mt-6 space-y-3">
@@ -141,7 +142,7 @@ export default function Review() {
               {forecast.map((f, i) => (
                 <div key={f.d} className="flex flex-1 flex-col items-center gap-1">
                   <span className="text-[0.65rem] tabular-nums text-ink-3">{f.n ? num(f.n) : ''}</span>
-                  <motion.div className="w-full rounded-t-sm bg-ai" initial={{ height: 0 }} animate={{ height: `${f.n ? Math.max(4, (f.n / fmax) * 72) : 2}px` }} transition={{ delay: i * 0.05 }} />
+                  <motion.div className="w-full rounded-lg bg-sky" initial={{ height: 0 }} animate={{ height: `${f.n ? Math.max(4, (f.n / fmax) * 72) : 2}px` }} transition={{ delay: i * 0.05 }} />
                   <span className="text-[0.65rem] text-ink-3">{new Date(f.d + 'T00:00').toLocaleDateString(locale, { weekday: 'narrow' })}</span>
                 </div>
               ))}

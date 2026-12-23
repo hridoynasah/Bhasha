@@ -21,9 +21,9 @@ function Feedback({ status, explain, answer, transcript }: { status: Status; exp
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
-          className={`mt-5 rounded-xl border px-4 py-3 ${status === 'right' ? 'border-matcha/40 bg-matcha-soft' : 'border-shu/30 bg-shu-soft'}`}
+          className={`mt-5 rounded-2xl border-2 px-4 py-3 ${status === 'right' ? 'border-matcha/40 bg-matcha-soft' : 'border-shu/30 bg-shu-soft'}`}
         >
-          <div className={`flex items-center gap-2 font-semibold ${status === 'right' ? 'text-matcha' : 'text-shu-deep'}`}>
+          <div className={`flex items-center gap-2 font-extrabold ${status === 'right' ? 'text-matcha' : 'text-shu-deep'}`}>
             {status === 'right' ? <Check size={18} /> : <X size={18} />}
             {status === 'right' ? t('correct') : t('incorrect')}
           </div>
@@ -78,7 +78,7 @@ function Prompt({ ex }: { ex: Exercise }) {
         </div>
       )}
       {ex.kind === 'type' && ex.prompt && (
-        <div className="text-xl text-ink font-medium">
+        <div className="text-xl text-ink font-bold">
           <Explain t={ex.prompt} block />
         </div>
       )}
@@ -169,14 +169,14 @@ function Choice({ ex, status, onSubmit }: { ex: ChoiceExercise; status: Status; 
               setPicked(i)
               onSubmit(isAnswer)
             }}
-            className={`text-left rounded-xl border px-4 py-3 transition-colors ${short ? 'min-w-16 text-center text-2xl' : 'text-[1.02rem]'} ${
+            className={`text-left opt px-4 py-3 ${short ? 'min-w-16 text-center text-2xl' : 'text-[1.02rem]'} ${
               state === 'right'
                 ? 'border-matcha bg-matcha-soft text-ink'
                 : state === 'wrong'
                   ? 'border-shu bg-shu-soft text-ink'
                   : state === 'dim'
                     ? 'border-line opacity-55'
-                    : 'border-line bg-card hover:border-ink-3'
+                    : 'border-line bg-card'
             }`}
           >
             {o.ja ? <Ja m={o.ja} className={short ? '' : 'text-lg'} /> : o.text ? <Explain t={o.text} /> : null}
@@ -203,7 +203,7 @@ function Order({ ex, status, onSubmit }: { ex: OrderExercise; status: Status; on
   const check = () => onSubmit(chosen.map((k) => surface(pool[k].tok)).join('') === ex.tokens.map(surface).join(''))
   return (
     <div>
-      <div className="min-h-[4rem] rounded-xl border border-dashed border-line bg-card px-3 py-2.5 flex flex-wrap gap-2 items-center" aria-label={t('tapWords')}>
+      <div className="min-h-[4rem] rounded-2xl border-2 border-dashed border-line bg-card px-3 py-2.5 flex flex-wrap gap-2 items-center" aria-label={t('tapWords')}>
         {chosen.length === 0 && <span className="text-sm text-ink-3 px-1">{t('tapWords')}</span>}
         <AnimatePresence>
           {chosen.map((k) => (
@@ -215,7 +215,7 @@ function Order({ ex, status, onSubmit }: { ex: OrderExercise; status: Status; on
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               onClick={() => setChosen((c) => c.filter((x) => x !== k))}
-              className="rounded-lg border border-ink/20 bg-sheet px-3 py-1.5 text-xl shadow-sheet"
+              className="rounded-2xl border-2 border-ink/20 bg-sheet px-3 py-1.5 text-xl shadow-sheet"
             >
               <Ja m={pool[k].tok} />
             </motion.button>
@@ -232,7 +232,7 @@ function Order({ ex, status, onSubmit }: { ex: OrderExercise; status: Status; on
               disabled={used || locked}
               whileTap={{ scale: 0.95 }}
               onClick={() => setChosen((c) => [...c, k])}
-              className={`rounded-lg border px-3 py-1.5 text-xl transition-opacity ${used ? 'opacity-0 pointer-events-none' : 'border-line bg-card hover:border-ink-3'}`}
+              className={`rounded-2xl border-2 px-3 py-1.5 text-xl transition-opacity ${used ? 'opacity-0 pointer-events-none' : 'border-line bg-card'}`}
             >
               <Ja m={p.tok} />
             </motion.button>
@@ -333,7 +333,7 @@ export function ExerciseSet({
             return (
               <motion.span
                 key={it.id}
-                className={`h-1.5 flex-1 rounded-full ${k === i ? 'bg-ink' : r ? (r.ok ? 'bg-matcha' : 'bg-shu') : 'bg-line'}`}
+                className={`h-3.5 flex-1 rounded-full ${k === i ? 'bg-sky' : r ? (r.ok ? 'bg-go' : 'bg-coral') : 'bg-line'}`}
                 layout
               />
             )

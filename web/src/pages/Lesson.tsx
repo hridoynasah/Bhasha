@@ -7,6 +7,7 @@ import { useSettings, useStore } from '../state/store'
 import { useT, type UIKey } from '../i18n/ui'
 import { AudioButton, Explain, Ja, Sentence } from '../components/Ja'
 import { Bar } from '../components/Shell'
+import { sectionLook, tone } from '../components/Fun'
 import { Link, navigate } from '../components/router'
 import { ExerciseCard, ExerciseSet } from '../components/Exercise'
 import { Hanamaru } from '../components/Hanamaru'
@@ -27,6 +28,13 @@ export default function LessonPage({ n, tab: tabParam }: { n: number; tab?: stri
   const { t, pick, num } = useT()
   const { state } = useStore()
   const sec = lessonSections(state, L)
+  // Keep the active tab in view when the row is wider than the screen.
+  const tabBar = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const bar = tabBar.current
+    const el = bar?.querySelector<HTMLElement>('[aria-selected="true"]')
+    if (bar && el) bar.scrollLeft = el.offsetLeft - (bar.clientWidth - el.offsetWidth) / 2
+  }, [tab])
 
   return (
     <div className="mx-auto max-w-5xl px-5 pt-8 pb-16 md:px-10 md:pt-12">
@@ -49,9 +57,10 @@ export default function LessonPage({ n, tab: tabParam }: { n: number; tab?: stri
         </div>
       </header>
 
-      <div role="tablist" aria-label={t('lesson')} className="sticky top-[65px] lg:top-0 z-20 -mx-5 mb-8 flex gap-1 overflow-x-auto border-b border-line bg-paper/90 px-5 backdrop-blur md:-mx-10 md:px-10">
+      <div ref={tabBar} role="tablist" aria-label={t('lesson')} className="sticky top-16 lg:top-0 z-20 -mx-5 mb-8 flex gap-2 overflow-x-auto border-b-2 border-line bg-paper px-5 py-3 [scrollbar-width:none] md:-mx-10 md:px-10">
         {tabs.map((k) => {
           const active = k === tab
+          const Icon = k === 'overview' ? null : sectionLook[k].icon
           const complete = k !== 'overview' && sec.frac[k] >= 1
           return (
             <Link
@@ -59,11 +68,10 @@ export default function LessonPage({ n, tab: tabParam }: { n: number; tab?: stri
               to={`/lesson/${L.number}/${k}`}
               role="tab"
               aria-selected={active}
-              className={`relative flex shrink-0 items-center gap-1.5 px-3 py-3 text-[0.9rem] transition-colors ${active ? 'text-ink font-medium' : 'text-ink-3 hover:text-ink'}`}
+              className="chip shrink-0 !px-2.5"
             >
-              {complete && <Check size={14} className="text-matcha" />}
+              {complete ? <Check size={17} strokeWidth={4} className="text-matcha" /> : Icon && <Icon size={17} strokeWidth={2.5} style={{ color: `var(--e)`, ...tone(sectionLook[k as SectionKey].tone) }} aria-hidden />}
               {t(`tab_${k}` as UIKey)}
-              {active && <motion.span layoutId="lesson-tab" className="absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-shu" />}
             </Link>
           )
         })}
@@ -100,7 +108,7 @@ function PersonName({ p }: { p: Person }) {
   const { uiLang } = useSettings()
   return (
     <span className="inline-flex items-baseline gap-1.5">
-      <Ja m={p.ja} className="font-medium text-ink" />
+      <Ja m={p.ja} className="font-bold text-ink" />
       {uiLang !== 'ja' && <span className="text-xs text-ink-3" lang={uiLang}>{uiLang === 'bn' ? p.bn : p.en}</span>}
     </span>
   )
@@ -126,7 +134,7 @@ function Overview() {
             </motion.li>
           ))}
         </ol>
-        <div className="mt-10 rounded-xl border-l-2 border-shu bg-sheet px-5 py-4">
+        <div className="mt-10 rounded-2xl bg-kin-soft px-5 py-4">
           <div className="eyebrow mb-1.5">{t('culture')}</div>
           <Explain t={L.culture} block className="text-[0.95rem] leading-relaxed text-ink-2 space-y-1.5" />
         </div>
@@ -232,12 +240,12 @@ function VocabTab() {
   const introduced = L.vocab.filter((w) => state.srs[w.id]).length
   return (
     <div>
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-ink px-5 py-4 text-paper">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 banner px-5 py-4" style={tone('sky')}>
         <div className="text-[0.95rem]">
           <span className="font-serif text-2xl tabular-nums">{introduced}</span>
           <span className="opacity-70"> / {L.vocab.length} · {t('wordsMet')}</span>
         </div>
-        <Link to="/vocab?mode=cards" className="btn bg-paper text-ink hover:bg-sheet">
+        <Link to="/vocab?mode=cards" className="btn">
           {t('mode_cards')} <ArrowRight size={16} />
         </Link>
       </div>
@@ -269,9 +277,9 @@ function GrammarTab() {
   useEffect(() => { viewGrammar(sel) }, [sel])
   const g = L.grammar.find((x) => x.id === sel)!
   return (
-    <div className="grid gap-8 md:grid-cols-[220px_1fr]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[220px_minmax(0,1fr)]">
       <nav aria-label="Grammar points" className="md:sticky md:top-32 self-start">
-        <ol className="flex gap-2 overflow-x-auto md:flex-col md:gap-1">
+        <ol className="flex gap-2 overflow-x-auto [scrollbar-width:none] md:flex-col md:gap-1">
           {L.grammar.map((p, i) => {
             const active = p.id === sel
             const seen = state.grammarViewed.includes(p.id)
@@ -280,7 +288,7 @@ function GrammarTab() {
                 <button
                   onClick={() => setSel(p.id)}
                   aria-current={active}
-                  className={`relative flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors ${active ? 'bg-sheet shadow-sheet' : 'hover:bg-sheet/60'}`}
+                  className={`relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left font-bold transition-colors ${active ? 'seg-on' : 'hover:bg-paper-2'}`}
                 >
                   <span className={`text-xs tabular-nums ${active ? 'text-shu' : 'text-ink-3'}`}>{i + 1}</span>
                   <span lang="ja" className={`whitespace-nowrap text-[1.02rem] ${active ? 'text-ink' : 'text-ink-2'}`}>{p.pattern}</span>
@@ -320,7 +328,7 @@ function GrammarDetail({ g }: { g: GrammarPoint }) {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.12 * i, type: 'spring', stiffness: 260, damping: 24 }}
-              className={`flex flex-col items-center rounded-xl border px-4 pt-3 pb-2.5 ${i === g.structure.length - 1 ? 'border-shu/40 bg-shu-soft/50' : 'border-line bg-sheet'}`}
+              className={`flex flex-col items-center rounded-2xl border-2 px-4 pt-3 pb-2.5 ${i === g.structure.length - 1 ? 'border-shu/40 bg-shu-soft/50' : 'border-line bg-sheet'}`}
             >
               <Ja m={p.ja} className="text-2xl text-ink" />
               <span className="mt-1 text-center text-xs text-ink-3"><Explain t={p.label} block /></span>
@@ -334,12 +342,12 @@ function GrammarDetail({ g }: { g: GrammarPoint }) {
         <div className={`grid gap-6 ${explain === 'both' ? 'lg:grid-cols-2' : ''}`}>
           {explain !== 'bn' && (
             <ul lang="en" className="space-y-3 text-[0.98rem] leading-relaxed text-ink">
-              {g.explanation.en.map((p, i) => <li key={i} className="pl-4 border-l border-line">{p}</li>)}
+              {g.explanation.en.map((p, i) => <li key={i} className="pl-4 border-l-4 border-line">{p}</li>)}
             </ul>
           )}
           {explain !== 'en' && (
             <ul lang="bn" className="space-y-3 text-[0.98rem] text-ink">
-              {g.explanation.bn.map((p, i) => <li key={i} className="pl-4 border-l border-shu/30">{p}</li>)}
+              {g.explanation.bn.map((p, i) => <li key={i} className="pl-4 border-l-4 border-sky">{p}</li>)}
             </ul>
           )}
         </div>
@@ -370,7 +378,7 @@ function GrammarDetail({ g }: { g: GrammarPoint }) {
         <div className="eyebrow mb-3">{t('mistakes')}</div>
         <div className="space-y-3">
           {g.mistakes.map((m, i) => (
-            <div key={i} className="rounded-xl border border-line bg-sheet p-4">
+            <div key={i} className="rounded-2xl border-2 border-line bg-sheet p-4">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <span className="flex items-center gap-2"><span className="text-shu font-bold">✕</span><Ja m={m.wrong} className="text-lg text-ink-3 line-through decoration-shu/60" /></span>
                 <span className="flex items-center gap-2"><span className="text-matcha font-bold">○</span><Ja m={m.right} className="text-lg text-ink" /></span>
@@ -436,7 +444,7 @@ function ConversationTab() {
           return (
             <motion.li
               key={i}
-              animate={{ backgroundColor: playing === i ? 'rgba(178,58,43,0.06)' : 'rgba(0,0,0,0)' }}
+              animate={{ backgroundColor: playing === i ? 'rgba(76,195,255,0.16)' : 'rgba(0,0,0,0)' }}
               className="grid gap-2 px-4 py-4 md:grid-cols-[120px_1fr_auto] md:gap-5 md:px-6"
             >
               <div className="pt-2"><PersonName p={p} /></div>

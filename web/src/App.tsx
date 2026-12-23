@@ -13,6 +13,7 @@ import Games from './pages/Games'
 import KanjiStudio from './pages/KanjiStudio'
 import { getLesson } from './courses'
 import Settings from './pages/Settings'
+import { Daru } from './components/Fun'
 import { Link } from './components/router'
 
 function Routes() {
@@ -23,7 +24,7 @@ function Routes() {
     const apply = () => {
       const dark = theme === 'dark' || (theme === 'system' && mq.matches)
       document.documentElement.classList.toggle('dark', dark)
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#191713' : '#F6F1E7')
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#141a21' : '#ffffff')
     }
     apply()
     mq.addEventListener('change', apply)
@@ -83,6 +84,7 @@ function Routes() {
 function NotFound() {
   return (
     <div className="mx-auto max-w-xl px-6 py-24 text-center">
+      <Daru size={150} className="mx-auto mb-4" />
       <p lang="ja" className="font-display text-5xl text-shu">迷子</p>
       <p className="mt-4 text-ink-2">This page does not exist in the demo. Lessons 1–5 are built so far.</p>
       <Link to="/" className="btn btn-primary mt-6">Back to Today</Link>

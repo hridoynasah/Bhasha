@@ -19,9 +19,9 @@ function Toggle({ k, label, hint }: { k: keyof S; label: UIKey; hint?: UIKey }) 
         role="switch"
         aria-checked={on}
         onClick={() => setSetting(k, !on as never)}
-        className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${on ? 'bg-ink' : 'bg-line'}`}
+        className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${on ? 'bg-go-e' : 'bg-edge'}`}
       >
-        <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-paper shadow transition-all ${on ? 'left-[22px]' : 'left-0.5'}`} />
+        <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${on ? 'left-[22px]' : 'left-0.5'}`} />
       </button>
     </label>
   )
@@ -68,7 +68,7 @@ export default function Settings() {
           </div>
           <h2 className="eyebrow mt-7 mb-2">{t('speechRate')}</h2>
           <div className="flex items-center gap-3">
-            <input type="range" min={0.5} max={1.2} step={0.1} value={state.settings.rate} onChange={(e) => setSetting('rate', +e.target.value)} className="flex-1 accent-shu" aria-label={t('speechRate')} />
+            <input type="range" min={0.5} max={1.2} step={0.1} value={state.settings.rate} onChange={(e) => setSetting('rate', +e.target.value)} className="flex-1 accent-sky-e" aria-label={t('speechRate')} />
             <span className="w-10 text-right tabular-nums text-ink-2">{num(state.settings.rate.toFixed(1))}×</span>
           </div>
         </section>

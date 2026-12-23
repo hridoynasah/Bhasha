@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, Flame, Timer } from 'lucide-react'
 import { allVocab, course, currentLesson, getLesson } from '../courses'
 import { useStore } from '../state/store'
 import { useT, type UIKey } from '../i18n/ui'
-import { Bar, PageHeader } from '../components/Shell'
+import { Bar } from '../components/Shell'
+import { Daru, Disc, sectionLook, tone, wave } from '../components/Fun'
 import { Link } from '../components/router'
 import { Ja } from '../components/Ja'
 import { lessonSections, sectionOrder, skillAccuracy, streak, vocabSummary, type SectionKey } from '../lib/progress'
@@ -62,84 +63,92 @@ export default function Dashboard() {
     { k: 'practiceAccuracy', v: totalAttempted ? `${num(Math.round((totalFirst / totalAttempted) * 100))}%` : '—', sub: totalAttempted ? `(${num(totalAttempted)})` : t('notYet') },
     { k: 'bestScore', v: best !== undefined ? `${num(best)}%` : '—', sub: best === undefined ? t('notYet') : undefined },
     { k: 'kanaKnown', v: num(kanaRight), sub: `/ ${num(allKana.length)}` },
-    { k: 'studyToday', v: `${num(minutesToday)} ${t('min')}` },
-    { k: 'streak', v: `${num(st)} ${t('days')}` },
   ]
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-8 md:px-10 md:py-12">
-      <PageHeader eyebrow={dateStr} title={t('greeting')} titleJa="今日" />
-
-      <div className="grid gap-6 lg:grid-cols-[1.55fr_1fr]">
-        <div className="space-y-6">
-          {/* Current lesson */}
-          <motion.section {...fade(0)} className="sheet relative overflow-hidden p-6 md:p-8">
-            <span lang="ja" aria-hidden className="pointer-events-none absolute -right-4 -top-10 font-display text-[11rem] leading-none text-paper-2 select-none">{'一二三四五六七八九十'[N - 1] ?? N}</span>
-            <div className="relative">
-              <div className="eyebrow">{t('continueWith')}</div>
-              <div className="mt-3 flex items-baseline gap-3">
-                <span lang="ja" className="font-display text-shu text-lg">第1課</span>
-                <Ja m={lesson01.titleJa} className="font-display text-3xl md:text-4xl text-ink" />
-              </div>
-              <div className="mt-1 font-serif text-xl text-ink-2">{pick(lesson01.title)}</div>
-
-              <ol className="mt-7 grid grid-cols-7 gap-1.5" aria-label={`${num(sec.done)} / ${num(sec.total)} ${t('sectionsDone')}`}>
-                {sectionOrder.map((k) => {
-                  const f = Math.min(1, sec.frac[k])
-                  return (
-                    <li key={k}>
-                      <Link to={`/lesson/${N}/${tabFor[k]}`} className="group block">
-                        <div className="relative h-14 overflow-hidden rounded-md border border-line bg-card">
-                          <motion.div className={`absolute inset-x-0 bottom-0 ${f >= 1 ? 'bg-matcha' : 'bg-ink/80'}`} initial={{ height: 0 }} animate={{ height: `${f * 100}%` }} transition={{ duration: 0.9, delay: 0.2 }} />
-                          {f >= 1 && <Check size={16} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-paper" />}
-                        </div>
-                        <div className="mt-1.5 truncate text-center text-[0.68rem] text-ink-3 group-hover:text-ink">{t(`tab_${k}` as UIKey)}</div>
-                      </Link>
-                    </li>
-                  )
-                })}
-              </ol>
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                <span className="text-sm text-ink-3">
-                  {num(sec.done)} / {num(sec.total)} {t('sectionsDone')}
-                </span>
-                <Link to={firstOpen ? `/lesson/${N}/${tabFor[firstOpen]}` : `/lesson/${N}`} className="btn btn-primary">
-                  {t('open')} <ArrowRight size={16} />
-                </Link>
-              </div>
+    <div className="mx-auto max-w-5xl px-5 py-8 md:px-10">
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_310px] lg:gap-11">
+        <div>
+          {/* Greeting, with the recommendation derived from stored progress */}
+          <motion.header {...fade(0)} className="mb-6 flex items-center gap-4">
+            <Daru className="h-24 w-24 md:h-28 md:w-28" />
+            <div className="bubble min-w-0">
+              <div className="eyebrow">{dateStr}</div>
+              <h1 className="font-serif text-2xl leading-tight text-ink">{t('greeting')}</h1>
+              <p className="mt-1 text-ink-2">
+                {t(rec.text)}:{' '}
+                <Link to={rec.to} className="font-extrabold text-ai underline decoration-2 underline-offset-4">{rec.label}</Link>
+              </p>
             </div>
+          </motion.header>
+
+          {/* Current lesson: a banner, then its sections as a winding path */}
+          <motion.section {...fade(1)}>
+            <div className="banner flex items-center justify-between gap-4 px-5 py-4" style={tone('green')}>
+              <div className="min-w-0">
+                <div className="font-extrabold"><span lang="ja" className="!font-bold">第{N}課</span> · {num(sec.done)}/{num(sec.total)} {t('sectionsDone')}</div>
+                <h2 className="mt-0.5"><Ja m={lesson01.titleJa} className="font-display text-2xl [&_rt]:text-inherit" /></h2>
+                <div className="font-bold">{pick(lesson01.title)}</div>
+              </div>
+              <Link to={firstOpen ? `/lesson/${N}/${tabFor[firstOpen]}` : `/lesson/${N}`} className="btn shrink-0 [--c:#fff] [--e:#4ba908] [--k:#123a00]">
+                {t('open')} <ArrowRight size={18} strokeWidth={3} />
+              </Link>
+            </div>
+
+            <ol className="flex flex-col items-center gap-5 overflow-x-clip pb-6 pt-8">
+              {sectionOrder.map((k, i) => {
+                const { tone: look, icon: Icon } = sectionLook[k]
+                const next = k === firstOpen
+                return (
+                  <li key={k} style={wave(i)} className={next ? 'pt-14' : ''}>
+                    <Link to={`/lesson/${N}/${tabFor[k]}`} className="stop relative flex w-44 flex-col items-center text-center">
+                      {next && <span className="flag absolute -top-14 z-10 whitespace-nowrap">{sec.overall === 0 ? t('startHere') : t('continue')}</span>}
+                      <Disc value={Math.min(1, sec.frac[k])} look={look} next={next}><Icon size={34} strokeWidth={2.6} aria-hidden /></Disc>
+                      <span className={`font-extrabold leading-tight ${next || (sec.frac[k] > 0 && sec.frac[k] < 1) ? 'mt-8' : 'mt-4'}`}>{t(`tab_${k}` as UIKey)}</span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ol>
+          </motion.section>
+        </div>
+
+        <aside className="space-y-5">
+          <motion.section {...fade(1)} className="sheet grid grid-cols-2 gap-3 p-5">
+            {[
+              { icon: Flame, look: 'orange' as const, v: num(st), l: t('days'), full: t('streak'), on: st > 0 },
+              { icon: Timer, look: 'sky' as const, v: num(minutesToday), l: t('min'), full: t('studyToday'), on: minutesToday > 0 },
+            ].map(({ icon: Icon, look, v, l, full, on }) => (
+              <div key={full} className="flex flex-col gap-1">
+                <div className="flex items-center gap-2" style={tone(look)}>
+                  <Icon size={34} strokeWidth={2.4} aria-hidden className={on ? 'fill-[var(--c)] text-[var(--e)]' : 'fill-line text-edge'} />
+                  <span className="font-serif text-2xl tabular-nums leading-none">{v} <span className="text-base">{l}</span></span>
+                </div>
+                <span className="text-sm text-ink-3">{full}</span>
+              </div>
+            ))}
           </motion.section>
 
-          {/* Review + recommendation */}
-          <div className="grid gap-6 md:grid-cols-2">
-            <motion.section {...fade(1)} className="sheet p-6">
-              <div className="eyebrow">{t('queue')}</div>
-              {allDue > 0 ? (
-                <>
-                  <div className="mt-3 flex items-baseline gap-2">
-                    <span className="font-serif text-5xl text-ink tabular-nums">{num(allDue)}</span>
-                    <span className="text-ink-2">{t('dueToday')}</span>
-                  </div>
-                  <Link to="/review" className="btn btn-shu mt-5">
-                    {t('reviewNow')} <ArrowRight size={16} />
-                  </Link>
-                </>
-              ) : (
-                <p className="mt-3 text-[0.93rem] leading-relaxed text-ink-2">{t('nothingDue')}</p>
-              )}
-            </motion.section>
-            <motion.section {...fade(2)} className="sheet p-6">
-              <div className="eyebrow">{t('next')}</div>
-              <div className="mt-3 text-ink-2 text-sm">{t(rec.text)}</div>
-              <Link to={rec.to} className="mt-1 flex items-center justify-between gap-2 font-serif text-xl text-ink hover:text-shu">
-                {rec.label} <ArrowRight size={18} />
-              </Link>
-            </motion.section>
-          </div>
+          <motion.section {...fade(2)} className="sheet p-5">
+            <h2 className="font-serif text-lg">{t('queue')}</h2>
+            {allDue > 0 ? (
+              <>
+                <div className="mt-2 flex items-baseline gap-2">
+                  <span className="font-serif text-4xl text-ink tabular-nums">{num(allDue)}</span>
+                  <span className="text-ink-2">{t('dueToday')}</span>
+                </div>
+                <Link to="/review" className="btn btn-shu mt-4 w-full">
+                  {t('reviewNow')} <ArrowRight size={18} strokeWidth={3} />
+                </Link>
+              </>
+            ) : (
+              <p className="mt-2 text-[0.95rem] text-ink-2">{t('nothingDue')}</p>
+            )}
+          </motion.section>
 
           {/* Needs attention */}
-          <motion.section {...fade(3)} className="sheet p-6">
-            <div className="eyebrow">{t('weakAreas')}</div>
+          <motion.section {...fade(3)} className="sheet p-5">
+            <h2 className="font-serif text-lg">{t('weakAreas')}</h2>
             {weakSkills.length === 0 && weakWords.length === 0 ? (
               <p className="mt-3 text-[0.93rem] text-ink-2">{t('noWeak')}</p>
             ) : (
@@ -154,7 +163,7 @@ export default function Dashboard() {
                 {weakWords.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {weakWords.map((w) => (
-                      <Link key={w.id} to="/vocab?deck=difficult" className="rounded-lg border border-shu/30 bg-shu-soft/50 px-2.5 py-1 text-lg">
+                      <Link key={w.id} to="/vocab?deck=difficult" className="rounded-2xl border-2 border-shu/30 bg-shu-soft/50 px-2.5 py-1 text-lg">
                         <Ja m={w.ja} />
                       </Link>
                     ))}
@@ -163,12 +172,11 @@ export default function Dashboard() {
               </div>
             )}
           </motion.section>
-        </div>
 
-        {/* Ledger */}
-        <motion.aside {...fade(1)} className="sheet p-6 md:p-7 self-start">
-          <div className="eyebrow">{t('yourRecord')}</div>
-          <dl className="mt-4 divide-y divide-line-2">
+          {/* Ledger */}
+          <motion.section {...fade(4)} className="sheet p-5">
+          <h2 className="font-serif text-lg">{t('yourRecord')}</h2>
+          <dl className="mt-1 divide-y-2 divide-line-2">
             {ledger.map((row) => (
               <div key={row.k} className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="text-[0.88rem] text-ink-2">{t(row.k)}</dt>
@@ -185,41 +193,40 @@ export default function Dashboard() {
               {week.map((w, i) => (
                 <div key={w.d} className="flex flex-1 flex-col items-center gap-1">
                   <motion.div
-                    className={`w-full rounded-t-sm ${w.d === today() ? 'bg-shu' : 'bg-ink/70'}`}
+                    className={`w-full rounded-lg ${w.m === 0 ? 'bg-line' : w.d === today() ? 'bg-go' : 'bg-sky'}`}
                     initial={{ height: 0 }}
-                    animate={{ height: `${Math.max(w.m > 0 ? 6 : 2, (w.m / weekMax) * 72)}px` }}
+                    animate={{ height: `${Math.max(w.m > 0 ? 10 : 6, (w.m / weekMax) * 72)}px` }}
                     transition={{ delay: 0.3 + i * 0.05, duration: 0.6 }}
                     title={`${w.m} ${t('min')}`}
                   />
-                  <span className="text-[0.65rem] text-ink-3">{new Date(w.d + 'T00:00').toLocaleDateString(locale, { weekday: 'narrow' })}</span>
+                  <span className="text-xs text-ink-3">{new Date(w.d + 'T00:00').toLocaleDateString(locale, { weekday: 'narrow' })}</span>
                 </div>
               ))}
             </div>
           </div>
-        </motion.aside>
+          </motion.section>
+        </aside>
       </div>
 
       {/* Curriculum strip */}
-      <motion.section {...fade(4)} className="mt-10">
-        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-serif text-2xl text-ink">{t('curriculum')}</h2>
-          <div className="flex items-center gap-4 text-xs text-ink-3">
-            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-ink" /> {t('available')}</span>
-            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-line bg-[repeating-linear-gradient(45deg,#e9e2d4_0_2px,transparent_2px_5px)]" /> {t('planned')}</span>
-          </div>
-        </div>
-        <div className="grid grid-cols-5 gap-2 sm:grid-cols-[repeat(13,minmax(0,1fr))] lg:grid-cols-[repeat(25,minmax(0,1fr))]">
-          {curriculum.map((l) => (
-            <Link
-              key={l.number}
-              to={l.available ? `/lesson/${l.number}` : `/path/${l.number}`}
-              title={`${l.number}. ${pick(l.title)}`}
-              className={`group relative aspect-square overflow-hidden rounded-md border ${l.available ? 'border-ink' : 'border-line bg-[repeating-linear-gradient(45deg,#e9e2d4_0_2px,transparent_2px_6px)]'}`}
-            >
-              {l.available && <motion.div className="absolute inset-x-0 bottom-0 bg-ink" initial={{ height: 0 }} animate={{ height: `${(getLesson(l.number) ? lessonSections(state, getLesson(l.number)!).overall : 0) * 100}%` }} transition={{ duration: 1, delay: 0.5 }} />}
-              <span className={`absolute inset-0 flex items-center justify-center text-sm tabular-nums ${l.available ? 'mix-blend-difference text-paper' : 'text-ink-3 group-hover:text-ink'}`}>{num(l.number)}</span>
-            </Link>
-          ))}
+      <motion.section {...fade(5)} className="mt-10">
+        <h2 className="mb-4 font-serif text-2xl text-ink">{t('curriculum')}</h2>
+        <div className="grid grid-cols-5 gap-2.5 sm:grid-cols-[repeat(13,minmax(0,1fr))]">
+          {curriculum.map((l) => {
+            const built = getLesson(l.number)
+            const f = built ? lessonSections(state, built).overall : 0
+            return (
+              <Link
+                key={l.number}
+                to={l.available ? `/lesson/${l.number}` : `/path/${l.number}`}
+                title={`${l.number}. ${pick(l.title)}${l.available ? '' : ` (${t('planned')})`}`}
+                className={`opt relative flex aspect-square items-center justify-center overflow-hidden ${f >= 1 ? '!border-go-e !bg-go text-go-k' : l.number === N ? '!border-sky bg-ai-soft text-ai' : l.available ? 'text-ink' : 'border-dashed text-ink-3'}`}
+              >
+                {f > 0 && f < 1 && <motion.span aria-hidden className="absolute inset-x-0 bottom-0 bg-go/45" initial={{ height: 0 }} animate={{ height: `${f * 100}%` }} transition={{ duration: 0.8, delay: 0.4 }} />}
+                <span className="relative font-black tabular-nums">{num(l.number)}</span>
+              </Link>
+            )
+          })}
         </div>
       </motion.section>
     </div>
