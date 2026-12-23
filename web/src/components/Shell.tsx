@@ -135,7 +135,6 @@ export function Shell({ route, children }: { route: string[]; children: ReactNod
         <div className="mt-auto space-y-3">
           <div className="flex items-center gap-2"><LangSwitch /><ThemeToggle /></div>
           <p className="text-[0.75rem] leading-relaxed text-ink-3">
-            <span className="mr-1.5 rounded bg-kin-soft px-1.5 py-0.5 font-bold text-kin">{t('demo')}</span>
             {t('appTag')}
           </p>
         </div>
