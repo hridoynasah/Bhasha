@@ -86,7 +86,7 @@ function NotFound() {
     <div className="mx-auto max-w-xl px-6 py-24 text-center">
       <Daru size={150} className="mx-auto mb-4" />
       <p lang="ja" className="font-display text-5xl text-shu">迷子</p>
-      <p className="mt-4 text-ink-2">This page does not exist in the demo. Lessons 1–5 are built so far.</p>
+      <p className="mt-4 text-ink-2">This page does not exist.</p>
       <Link to="/" className="btn btn-primary mt-6">Back to Today</Link>
     </div>
   )

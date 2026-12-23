@@ -4,7 +4,7 @@
 
 This is an independent study companion. It is not affiliated with 3A Corporation; all lesson content (characters, sentences, dialogues, exercises) is original.
 
-**Demo status:** Lessons 1–5 and the N5 kanji studio are complete; Lessons 6–25 show their grammar outline only.
+**Demo status:** All 25 lessons and the N5 kanji studio are complete.
 
 ## Adding a language
 

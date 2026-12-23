@@ -194,7 +194,7 @@ const dict = {
   reset: { en: 'Reset all progress', bn: 'সব অগ্রগতি মুছে ফেলুন', ja: '進捗をリセット' },
   resetConfirm: { en: 'Erase all progress in this browser? This cannot be undone.', bn: 'এই ব্রাউজারের সব অগ্রগতি মুছে ফেলবেন? এটি ফেরানো যাবে না।', ja: 'このブラウザの進捗をすべて消去しますか？元に戻せません。' },
   sample: { en: 'Preview', bn: 'নমুনা', ja: 'プレビュー' },
-  path_intro: { en: 'The order follows Minna no Nihongo I. Lessons 1–5 are fully built in this demo; the rest show the grammar each lesson will teach.', bn: 'ক্রমটি মিন্না নো নিহোঙ্গো I অনুযায়ী। এই ডেমোতে পাঠ ১–৫ সম্পূর্ণ তৈরি; বাকিগুলোতে প্রতিটি পাঠের ব্যাকরণ দেখানো হয়েছে।', ja: '順番は『みんなの日本語 初級I』に沿っています。デモでは第1〜5課を学習できます。' },
+  path_intro: { en: 'The order follows Minna no Nihongo I. All 25 lessons are ready to study. Tap a lesson to see its grammar points.', bn: 'ক্রমটি মিন্না নো নিহোঙ্গো I অনুযায়ী। ২৫টি পাঠই পড়ার জন্য তৈরি। কোনো পাঠে চাপ দিলে তার ব্যাকরণ বিষয়গুলো দেখতে পাবেন।', ja: '順番は『みんなの日本語 初級I』に沿っています。全25課を学習できます。課をタップすると文法項目が表示されます。' },
   pron: { en: 'Pronunciation guide', bn: 'উচ্চারণ নির্দেশিকা', ja: '発音ガイド' },
   pronHint: { en: 'How to say it, written in English and Bangla letters', bn: 'কীভাবে বলবেন — ইংরেজি ও বাংলা অক্ষরে লেখা', ja: '英語とベンガル文字で読み方を表示' },
   sayEn: { en: 'Say it like (English)', bn: 'ইংরেজিতে উচ্চারণ', ja: '英語式の読み' },
